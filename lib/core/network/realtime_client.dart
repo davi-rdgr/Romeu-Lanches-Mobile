@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:romeu_lanches_mobile/core/config/app_config.dart';
+import 'package:romeu_lanches_mobile/core/config/app_environment.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
 
 /// `tipo` do envelope do evento (secao 8 da API).
@@ -109,7 +110,7 @@ class RealtimeClient {
 
     _client = StompClient(
       config: StompConfig.sockJS(
-        url: AppConfig.websocketUrl,
+        url: AppEnvironment.websocketUrl,
         // A autenticacao acontece no CONNECT do STOMP, nao no handshake HTTP.
         stompConnectHeaders: {'Authorization': 'Bearer $token'},
         reconnectDelay: AppConfig.realtimeReconnectDelay,

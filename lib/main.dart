@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'core/config/app_environment.dart';
 import 'core/di/app_dependencies.dart';
 import 'splash_screen.dart';
 
 void main() async {
+  // Le o ENV logo de cara: valor invalido quebra aqui, nao na primeira chamada.
+  debugPrint('Ambiente: ${AppEnvironment.current.label} (${AppEnvironment.baseUrl})');
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await initializeDateFormatting('pt_BR');
@@ -47,6 +50,16 @@ class _MyAppState extends State<MyApp> {
           seedColor: Color(0XFFFFF7F0),
         ),
       ),
+      // Selo "LOCAL"/"HML" fora de producao: denuncia um build apontando para
+      // o backend errado antes de ele chegar na mao do cliente.
+      builder: (context, child) => AppEnvironment.isProd
+          ? child!
+          : Banner(
+              message: AppEnvironment.current.label,
+              location: BannerLocation.topEnd,
+              color: AppEnvironment.isLocal ? Colors.red : Colors.orange,
+              child: child!,
+            ),
       home: const SplashScreen(),
     );
   }

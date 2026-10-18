@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SO DEBUG (src/debug): libera HTTP em claro para o backend de
+    desenvolvimento (ENV=local), seja no emulador (10.0.2.2) ou no celular
+    fisico (IP da maquina na rede, que muda conforme a rede/DHCP).
+
+    Nao da para listar so os IPs de dev: o Android nao aceita faixa nem
+    curinga de IP, e a cada troca de IP o app parava de conectar. Por isso a
+    liberacao e geral, mas restrita ao build de debug.
+
+    O build de release (Play Store) NAO inclui este arquivo: fica com o padrao
+    do Android 9+, que bloqueia cleartext. Producao e so HTTPS (Render).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

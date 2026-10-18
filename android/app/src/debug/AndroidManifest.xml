@@ -6,8 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <!-- Do Android 9 (API 28) em diante o trafego em claro e bloqueado por
-         padrao. O backend de desenvolvimento roda em http://<ip-da-maquina>:8080,
-         entao o debug precisa liberar. Fica so no debug — o release continua
-         exigindo HTTPS. -->
-    <application android:usesCleartextTraffic="true"/>
+         padrao. O backend local roda em http://, entao o debug libera HTTP via
+         res/xml/network_security_config.xml
+         (deste source set de debug). Nada de usesCleartextTraffic global: o
+         release continua exigindo HTTPS. -->
+    <application android:networkSecurityConfig="@xml/network_security_config"/>
 </manifest>

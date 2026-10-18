@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:romeu_lanches_mobile/core/config/app_config.dart';
+import 'package:romeu_lanches_mobile/core/config/app_environment.dart';
 import 'package:romeu_lanches_mobile/core/network/api_exception.dart';
 
 /// Cliente HTTP do app. Anexa o Bearer token quando existe, decodifica o JSON
@@ -44,7 +45,7 @@ class ApiClient {
     Object? body,
     required bool authenticated,
   }) async {
-    final request = http.Request(method, Uri.parse('${AppConfig.baseUrl}$path'))
+    final request = http.Request(method, Uri.parse('${AppEnvironment.baseUrl}$path'))
       ..headers['Accept'] = 'application/json';
 
     if (body != null) {

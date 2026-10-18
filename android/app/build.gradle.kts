@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -12,6 +13,30 @@ val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+// Trava de publicacao: o AAB (bundleRelease) e o que vai para a Play Store, e
+// precisa apontar para producao. O Flutter repassa os --dart-define em
+// "dart-defines" (base64, separados por virgula); sem ENV=prod o build falha
+// aqui, antes de compilar. APK de release (testes internos) nao e bloqueado.
+val dartDefines: Map<String, String> =
+    (project.findProperty("dart-defines") as String?)
+        ?.split(",")
+        ?.mapNotNull { encoded ->
+            String(Base64.getDecoder().decode(encoded)).split("=", limit = 2)
+                .takeIf { it.size == 2 }
+                ?.let { it[0] to it[1] }
+        }
+        ?.toMap()
+        ?: emptyMap()
+
+if (gradle.startParameter.taskNames.any { it.contains("bundleRelease", ignoreCase = true) } &&
+    dartDefines["ENV"] != "prod"
+) {
+    throw GradleException(
+        "AAB de publicacao sem ENV=prod (ENV=${dartDefines["ENV"] ?: "ausente -> local"}). " +
+            "Use: flutter build appbundle --dart-define=ENV=prod"
+    )
 }
 
 android {
