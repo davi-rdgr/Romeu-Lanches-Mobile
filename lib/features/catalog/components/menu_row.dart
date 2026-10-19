@@ -65,7 +65,7 @@ class MenuRow extends StatelessWidget {
           SizedBox(
             width: 78,
             height: 78,
-            child: ProductImage(imageUrl: item.imageUrl, onAdd: onAdd),
+            child: ProductImage(imageUrl: item.categoryImageUrl, onAdd: onAdd),
           ),
         ],
       ),

@@ -1,8 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-/// Foto do produto. `imagemUrl` e opcional no cadastro do admin, e a URL pode
-/// estar quebrada — nos dois casos cai no asset local.
+/// Foto exibida para o produto — a imagem generica da categoria dele. A
+/// `imagemUrl` da categoria e opcional no admin e a URL pode estar quebrada:
+/// nos dois casos cai no placeholder (icone de lanche).
 class ProductImage extends StatelessWidget {
   final String? imageUrl;
   final double borderRadius;
@@ -19,6 +20,7 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final url = imageUrl?.trim();
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -29,10 +31,10 @@ class ProductImage extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(borderRadius),
-            child: imageUrl == null
+            child: url == null || url.isEmpty
                 ? _fallback()
                 : CachedNetworkImage(
-                    imageUrl: imageUrl!,
+                    imageUrl: url,
                     fit: BoxFit.cover,
                     width: double.infinity,
                     height: double.infinity,
@@ -74,10 +76,16 @@ class ProductImage extends StatelessWidget {
     );
   }
 
-  Widget _fallback() => Image.asset(
-    'assets/images/burguer.jpg',
-    fit: BoxFit.cover,
-    width: double.infinity,
-    height: double.infinity,
+  Widget _fallback() => ColoredBox(
+    color: const Color(0xFFF6E6D4),
+    child: LayoutBuilder(
+      builder: (_, constraints) => Center(
+        child: Icon(
+          Icons.lunch_dining_rounded,
+          color: const Color(0xFFB59A86),
+          size: (constraints.biggest.shortestSide * 0.45).clamp(20.0, 96.0),
+        ),
+      ),
+    ),
   );
 }

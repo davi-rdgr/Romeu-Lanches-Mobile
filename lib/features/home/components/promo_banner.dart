@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
+import 'package:romeu_lanches_mobile/features/catalog/components/product_image.dart';
 import 'package:romeu_lanches_mobile/features/catalog/view/product_details_page.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
@@ -36,37 +37,79 @@ class PromoBanner extends SignalWidget {
           ),
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              highlight.name,
-              style: GoogleFonts.bricolageGrotesque(
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: const Color(0XFFFFFFFF),
-                height: 1.1,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    highlight.name,
+                    style: GoogleFonts.bricolageGrotesque(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      color: const Color(0XFFFFFFFF),
+                      height: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  if (highlight.description.isNotEmpty)
+                    Text(
+                      highlight.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0XFFFFE3D6),
+                      ),
+                    ),
+                  Text(
+                    formatMoney(highlight.price),
+                    style: GoogleFonts.bricolageGrotesque(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                      color: const Color(0xFFFFD43B),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  // So visual: o toque e tratado pelo card inteiro.
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0XFFFFFFFF),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Peça agora',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: const Color(0XFFE23725),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 16,
+                          color: Color(0XFFE23725),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 10),
-            if (highlight.description.isNotEmpty)
-              Text(
-                highlight.description,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: const Color(0XFFFFE3D6),
-                ),
-              ),
-            Text(
-              formatMoney(highlight.price),
-              style: GoogleFonts.bricolageGrotesque(
-                fontSize: 24,
-                fontWeight: FontWeight.w900,
-                color: const Color(0xFFFFD43B),
-              ),
+            const SizedBox(width: 14),
+            // Mesma imagem das listagens: a da categoria do produto.
+            SizedBox(
+              width: 96,
+              height: 96,
+              child: ProductImage(imageUrl: highlight.categoryImageUrl),
             ),
           ],
         ),

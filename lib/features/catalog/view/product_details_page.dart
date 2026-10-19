@@ -119,7 +119,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             ),
             flexibleSpace: FlexibleSpaceBar(
               background: ProductImage(
-                imageUrl: product.imageUrl,
+                imageUrl: product.categoryImageUrl,
                 borderRadius: 0,
               ),
             ),

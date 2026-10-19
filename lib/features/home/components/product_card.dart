@@ -30,7 +30,7 @@ class ProductCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: ProductImage(imageUrl: item.imageUrl, onAdd: onAdd),
+                child: ProductImage(imageUrl: item.categoryImageUrl, onAdd: onAdd),
               ),
               Padding(
                 padding: const EdgeInsets.all(10),
