@@ -24,6 +24,8 @@ dependencies:
   flutter_launcher_icons: ^0.14.4
   # dart run flutter_native_splash:create
   flutter_native_splash: ^2.4.7
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.0.1
 
 dev_dependencies:
   flutter_test:

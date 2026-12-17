@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -5,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/config/app_environment.dart';
 import 'core/config/store_brand.dart';
 import 'core/di/app_dependencies.dart';
+import 'features/notifications/data/push_messaging.dart';
 import 'splash_screen.dart';
 
 void main() async {
@@ -13,8 +15,20 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await initializeDateFormatting('pt_BR');
-  deps = await AppDependencies.create();
+  deps = await AppDependencies.create(push: await _initPush());
   runApp(const MyApp());
+}
+
+/// Liga o Firebase para as notificações. Se não subir (build sem
+/// `google-services.json`, por exemplo), o app segue normal, só sem avisos.
+Future<PushMessaging> _initPush() async {
+  try {
+    await Firebase.initializeApp();
+    return FirebasePushMessaging();
+  } catch (e) {
+    debugPrint('Notificações desligadas: $e');
+    return const NoPushMessaging();
+  }
 }
 
 class MyApp extends StatefulWidget {

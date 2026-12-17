@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
@@ -88,6 +90,8 @@ class _PaymentPageState extends State<PaymentPage> {
       );
 
       cart.clear();
+      // Primeiro pedido: hora de pedir permissão para avisar do status.
+      unawaited(deps.notifications.afterOrderPlaced());
       if (!mounted) return;
 
       // PIX nasce aguardando pagamento: leva para o QR. As outras formas ja

@@ -38,7 +38,16 @@ class AuthController {
     }
   }
 
+  /// Roda antes de apagar a sessão, ainda com o token de acesso (ex.: tirar o
+  /// aparelho das notificações desta conta).
+  Future<void> Function()? beforeLogout;
+
   Future<void> logout() async {
+    try {
+      await beforeLogout?.call();
+    } catch (_) {
+      // Sair nunca falha por causa disso.
+    }
     session.value = null;
     await _storage.clear();
   }

@@ -8,10 +8,10 @@ import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
 import 'package:romeu_lanches_mobile/features/account/components/account_action.dart';
 import 'package:romeu_lanches_mobile/features/account/components/schedule_row.dart';
 import 'package:romeu_lanches_mobile/features/addresses/view/addresses_page.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 import 'package:romeu_lanches_mobile/features/auth/utils/cpf_validator.dart';
 import 'package:romeu_lanches_mobile/features/auth/view/login_page.dart';
 import 'package:romeu_lanches_mobile/features/store/data/business_hours.dart';
-import 'package:signals_flutter/signals_flutter.dart';
 
 class AccountPage extends StatelessWidget {
   const AccountPage({super.key});
@@ -100,6 +100,38 @@ class AccountPage extends StatelessWidget {
                     ],
                   ),
                 ),
+              const SizedBox(height: 14),
+              Surface(
+                padding: EdgeInsets.zero,
+                child: SignalBuilder(
+                  builder: (context) => SwitchListTile(
+                    value: deps.notifications.acceptsPromos.value,
+                    onChanged: deps.notifications.setAcceptsPromos,
+                    activeThumbColor: Colors.white,
+                    activeTrackColor: const Color(0xFFE23725),
+                    secondary: const Icon(
+                      Icons.local_offer_outlined,
+                      color: Color(0xFFE23725),
+                    ),
+                    title: Text(
+                      'Receber promoções',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0XFF2A1810),
+                      ),
+                    ),
+                    subtitle: Text(
+                      'Avisos do seu pedido chegam sempre.',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0XFF9A7E6A),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 14),
               Surface(
                 padding: EdgeInsets.zero,
