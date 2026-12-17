@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "437756914246",
+    "project_id": "drs-ufood",
+    "storage_bucket": "drs-ufood.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:437756914246:android:30c1c6a442070a8d723847",
+        "android_client_info": {
+          "package_name": "com.drs.romeu_lanches_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxo8dGgOJbXdBn2W-fxwkD_QhrYRdnBYg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
