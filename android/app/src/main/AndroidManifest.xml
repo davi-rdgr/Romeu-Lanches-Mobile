@@ -2,6 +2,8 @@
     <!-- O app so fala com a API por HTTP; sem isso o release nao tem rede
          (os manifests de debug/profile ja declaram, mas so valem naqueles builds). -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Notificações (Android 13+ pede ao usuário). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="Romeu Lanches"
         android:name="${applicationName}"
@@ -28,6 +30,18 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Notificações do Firebase com o app em segundo plano: ícone em
+             silhueta, cor do app e o canal "pedidos" (criado pelo app, com
+             prioridade alta para aparecer no topo da tela). -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_color" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="pedidos" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

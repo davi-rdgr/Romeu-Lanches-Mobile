@@ -48,6 +48,11 @@ class _SplashScreenState extends State<SplashScreen>
               FadeTransition(opacity: animation, child: child),
         ),
       );
+      // Primeira abertura: pede a permissão de notificação logo depois da
+      // abertura (uma vez só; quem negar muda na aba Conta).
+      Future.delayed(const Duration(milliseconds: 600), () {
+        deps.notifications.askOnFirstOpen();
+      });
     });
   }
 

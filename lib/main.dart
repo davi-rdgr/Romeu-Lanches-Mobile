@@ -24,7 +24,9 @@ void main() async {
 Future<PushMessaging> _initPush() async {
   try {
     await Firebase.initializeApp();
-    return FirebasePushMessaging();
+    final push = FirebasePushMessaging();
+    await push.init();
+    return push;
   } catch (e) {
     debugPrint('Notificações desligadas: $e');
     return const NoPushMessaging();

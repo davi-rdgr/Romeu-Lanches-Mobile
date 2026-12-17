@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cor de destaque das notificações (ícone e nome do app na bandeja). -->
+    <color name="notification_color">#E23725</color>
+</resources>

@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Color;
 
 /// O que o app usa do serviço de notificações. Uma interface só para os testes
 /// trocarem o Firebase por um falso, e para o app seguir funcionando se o
@@ -38,7 +40,17 @@ class NoPushMessaging implements PushMessaging {
 }
 
 class FirebasePushMessaging implements PushMessaging {
+  /// Canal das notificações (o mesmo do `AndroidManifest`, para as que chegam
+  /// com o app em segundo plano). Prioridade alta: aparece no topo da tela.
+  static const _channel = AndroidNotificationChannel(
+    'pedidos',
+    'Pedidos e promoções',
+    description: 'Andamento dos pedidos e promoções da loja',
+    importance: Importance.high,
+  );
+
   final FirebaseMessaging _fcm;
+  final _local = FlutterLocalNotificationsPlugin();
   final _opened = StreamController<String>.broadcast();
 
   FirebasePushMessaging([FirebaseMessaging? fcm])
@@ -49,6 +61,60 @@ class FirebasePushMessaging implements PushMessaging {
     _fcm.getInitialMessage().then((m) {
       if (m != null) _emit(m);
     });
+    // App aberto: o Android não mostra sozinho, então o próprio app mostra.
+    FirebaseMessaging.onMessage.listen(_showForeground);
+  }
+
+  /// Cria o canal e prepara as notificações locais. Chamar antes do runApp.
+  Future<void> init() async {
+    try {
+      await _local.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('ic_notification'),
+        ),
+        // Tocou na notificação mostrada com o app aberto.
+        onDidReceiveNotificationResponse: (r) {
+          final type = r.payload;
+          if (type != null && type.isNotEmpty) _opened.add(type);
+        },
+      );
+      await _local
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.createNotificationChannel(_channel);
+    } catch (e) {
+      debugPrint('Notificações locais indisponíveis: $e');
+    }
+  }
+
+  Future<void> _showForeground(RemoteMessage message) async {
+    final n = message.notification;
+    if (n == null) return;
+    // Mesma tag do servidor: o status novo do pedido substitui o anterior.
+    final tag = message.data['tag'] as String?;
+    try {
+      await _local.show(
+        id: (tag ?? message.messageId ?? n.hashCode.toString()).hashCode,
+        title: n.title,
+        body: n.body,
+        payload: message.data['tipo'] as String?,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channel.id,
+            _channel.name,
+            channelDescription: _channel.description,
+            importance: Importance.high,
+            priority: Priority.high,
+            icon: 'ic_notification',
+            color: const Color(0xFFE23725),
+            tag: tag,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Não foi possível mostrar a notificação: $e');
+    }
   }
 
   void _emit(RemoteMessage message) {

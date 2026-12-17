@@ -81,7 +81,15 @@ class NotificationsController {
     _registeredToken = null;
   }
 
-  /// Primeiro pedido feito: pede a permissão uma vez só.
+  /// Primeira abertura do app: pede a permissão uma vez só.
+  Future<void> askOnFirstOpen() async {
+    if (_box.get(_keyAsked, defaultValue: false) as bool) return;
+    await _box.put(_keyAsked, true);
+    await _push.requestPermission();
+    await syncDevice();
+  }
+
+  /// Depois de um pedido: se ainda não pediu (ex.: abriu antes desta versão).
   Future<void> afterOrderPlaced() async {
     if (_box.get(_keyAsked, defaultValue: false) as bool) return;
     await _box.put(_keyAsked, true);

@@ -105,6 +105,23 @@ void main() {
     expect(push.pedidosDePermissao, 1);
   });
 
+  test(
+    'pede ao abrir o app uma vez, e não pede de novo depois do pedido',
+    () async {
+      final c = controller();
+      await c.onSessionChanged(loggedIn: true);
+
+      await c.askOnFirstOpen();
+      await c.askOnFirstOpen();
+      await c.afterOrderPlaced();
+
+      expect(push.pedidosDePermissao, 1);
+      // Lembra entre aberturas.
+      await controller().askOnFirstOpen();
+      expect(push.pedidosDePermissao, 1);
+    },
+  );
+
   test('token novo do Firebase é reenviado', () async {
     final c = controller();
     await c.onSessionChanged(loggedIn: true);
