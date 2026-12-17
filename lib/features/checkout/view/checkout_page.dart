@@ -260,7 +260,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
         ),
         const SizedBox(height: 4),
-        _cardTitle('Romeu Lanches'),
+        _cardTitle(deps.storeFullDependencies.store.name.value),
         Text(
           'Voce retira o pedido na loja — sem taxa de entrega.',
           style: GoogleFonts.plusJakartaSans(
@@ -399,15 +399,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
               ),
             ),
           const Divider(height: 20),
-          PriceLine(
-            label: 'Subtotal',
-            value: formatMoney(cart.subtotal.value),
-          ),
+          PriceLine(label: 'Subtotal', value: formatMoney(cart.subtotal.value)),
           PriceLine(
             label: isDelivery ? 'Entrega' : 'Retirada',
-            value: isDelivery
-                ? formatMoney(cart.deliveryFee.value)
-                : 'Grátis',
+            value: isDelivery ? formatMoney(cart.deliveryFee.value) : 'Grátis',
           ),
           const Divider(height: 20),
           PriceLine(

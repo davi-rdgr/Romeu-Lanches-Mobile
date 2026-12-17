@@ -14,6 +14,14 @@ class StoreRepository {
     return (json as Map<String, dynamic>)['aberta'] as bool? ?? false;
   }
 
+  /// Nome cadastrado da loja (`/public/loja/identidade`). `null` quando o
+  /// backend não tem a rota (versão anterior ao multi-loja) ou não mandou nome.
+  Future<String?> fetchName() async {
+    final json = await _api.get('/public/loja/identidade');
+    final name = (json as Map<String, dynamic>)['nome'] as String?;
+    return (name == null || name.trim().isEmpty) ? null : name.trim();
+  }
+
   Future<StoreInfo> fetchInfo() async {
     final json = await _api.get('/public/loja/info');
     return StoreInfo.fromJson(json as Map<String, dynamic>);

@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/core/config/store_brand.dart';
 import 'package:romeu_lanches_mobile/core/network/api_exception.dart';
 import 'package:romeu_lanches_mobile/features/orders/data/order_enums.dart';
 import 'package:romeu_lanches_mobile/features/store/data/business_hours.dart';
@@ -10,6 +11,9 @@ class StoreController {
 
   StoreController(this._repository);
 
+  /// Nome da loja: o do build até o backend responder, depois o cadastrado.
+  final name = signal(StoreBrand.name);
+
   final isOpen = signal(false);
   final info = signal<StoreInfo?>(null);
   final hours = signal<List<BusinessHours>>([]);
@@ -17,7 +21,9 @@ class StoreController {
   final errorMessage = signal<String?>(null);
 
   late final deliveryFee = computed(() => info.value?.deliveryFee ?? 0);
-  late final estimatedMinutes = computed(() => info.value?.estimatedMinutes ?? 0);
+  late final estimatedMinutes = computed(
+    () => info.value?.estimatedMinutes ?? 0,
+  );
 
   /// Texto do tempo estimado. Entrega usa o tempo configurado pelo admin;
   /// retirada nao tem tempo proprio na API, entao mostramos o mesmo numero sem
@@ -45,6 +51,8 @@ class StoreController {
     if (isLoading.value) return;
     isLoading.value = true;
     errorMessage.value = null;
+    // O nome vem à parte: se falhar, fica o do build e o resto carrega igual.
+    _loadName();
     try {
       final results = await Future.wait([
         _repository.fetchIsOpen(),
@@ -58,6 +66,15 @@ class StoreController {
       errorMessage.value = error.displayMessage;
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> _loadName() async {
+    try {
+      final loaded = await _repository.fetchName();
+      if (loaded != null) name.value = loaded;
+    } on ApiException {
+      // Backend sem a rota ou fora do ar: mantém o nome do build.
     }
   }
 
@@ -75,6 +92,7 @@ class StoreController {
   }
 
   void dispose() {
+    name.dispose();
     isOpen.dispose();
     info.dispose();
     hours.dispose();

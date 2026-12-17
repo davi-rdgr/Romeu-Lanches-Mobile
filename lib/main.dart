@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/config/app_environment.dart';
+import 'core/config/store_brand.dart';
 import 'core/di/app_dependencies.dart';
 import 'splash_screen.dart';
 
@@ -41,7 +42,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Romeu Lanches',
+      title: StoreBrand.name,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: Color(0XFFFFF7F0),

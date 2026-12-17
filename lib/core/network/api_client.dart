@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:romeu_lanches_mobile/core/config/app_config.dart';
 import 'package:romeu_lanches_mobile/core/config/app_environment.dart';
+import 'package:romeu_lanches_mobile/core/config/store_brand.dart';
 import 'package:romeu_lanches_mobile/core/network/api_exception.dart';
 
 /// Cliente HTTP do app. Anexa o Bearer token quando existe, decodifica o JSON
@@ -27,8 +28,11 @@ class ApiClient {
   Future<dynamic> get(String path, {bool authenticated = false}) =>
       _send('GET', path, authenticated: authenticated);
 
-  Future<dynamic> post(String path, {Object? body, bool authenticated = true}) =>
-      _send('POST', path, body: body, authenticated: authenticated);
+  Future<dynamic> post(
+    String path, {
+    Object? body,
+    bool authenticated = true,
+  }) => _send('POST', path, body: body, authenticated: authenticated);
 
   Future<dynamic> put(String path, {Object? body}) =>
       _send('PUT', path, body: body, authenticated: true);
@@ -45,8 +49,12 @@ class ApiClient {
     Object? body,
     required bool authenticated,
   }) async {
-    final request = http.Request(method, Uri.parse('${AppEnvironment.baseUrl}$path'))
-      ..headers['Accept'] = 'application/json';
+    final request =
+        http.Request(method, Uri.parse('${AppEnvironment.baseUrl}$path'))
+          ..headers['Accept'] = 'application/json'
+          // O backend atende várias lojas: diz de qual é este app. Backend antigo
+          // (de uma loja só) ignora o header.
+          ..headers['X-Loja'] = StoreBrand.slug;
 
     if (body != null) {
       request.headers['Content-Type'] = 'application/json';

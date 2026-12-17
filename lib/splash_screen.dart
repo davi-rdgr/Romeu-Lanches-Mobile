@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:romeu_lanches_mobile/core/config/store_brand.dart';
 import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
 import 'package:romeu_lanches_mobile/features/scaffold/view/app_shell.dart';
 
@@ -79,7 +80,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
                 const SizedBox(height: 24),
                 const Text(
-                  'Romeu Lanches',
+                  StoreBrand.name,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 32,
@@ -91,6 +92,15 @@ class _SplashScreenState extends State<SplashScreen>
                 const Text(
                   'Seu lanche favorito, aqui.',
                   style: TextStyle(color: Colors.white70, fontSize: 15),
+                ),
+                const SizedBox(height: 40),
+                const Text(
+                  'desenvolvido por ${StoreBrand.developer}',
+                  style: TextStyle(
+                    color: Colors.white54,
+                    fontSize: 12,
+                    letterSpacing: 0.4,
+                  ),
                 ),
               ],
             ),

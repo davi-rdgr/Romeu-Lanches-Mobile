@@ -1,5 +1,7 @@
 # Romeu Lanches — app do cliente (Flutter / Android)
 
+Feito pela DRS Tecnologia, sobre o backend multi-loja (uFood).
+
 ## Ambientes (LOCAL / HML / PROD)
 
 O backend é escolhido **em tempo de compilação** com `--dart-define=ENV=...`.
@@ -56,3 +58,20 @@ Consequência: um APK **release** compilado com `ENV=local` não conversa com o 
 local por HTTP. Para distribuir um build de teste local, use `flutter build apk --debug --dart-define=ENV=local`.
 
 Nada de segredos nos defines — eles ficam legíveis no binário. Apenas URLs.
+
+## Loja (X-Loja)
+
+O backend atende várias lojas. Toda requisição leva o header `X-Loja` com o slug da
+loja deste app, definido em [`lib/core/config/store_brand.dart`](lib/core/config/store_brand.dart).
+O padrão é o Romeu (`romeu-lanches` / "Romeu Lanches"), então os comandos acima não mudam.
+
+O nome mostrado vem do backend (`/public/loja/identidade`); enquanto ele não responde,
+vale o nome do build. Para gerar o app de outra loja com o mesmo código:
+
+```sh
+flutter build appbundle --dart-define=ENV=prod \
+  --dart-define=LOJA=lancheria-x --dart-define=LOJA_NOME="Lancheria X"
+```
+
+(Na Play Store, cada loja precisa do seu próprio `applicationId`, ícone e nome — isso
+fica no `android/`, não nos defines.)

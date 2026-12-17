@@ -1,9 +1,9 @@
 name: romeu_lanches_mobile
-description: "A new Flutter project."
+description: "App de pedidos da loja (Romeu Lanches), feito pela DRS Tecnologia."
 
 publish_to: "none"
 
-version: 1.0.0+2
+version: 1.1.0+3
 
 environment:
   sdk: ^3.11.5
@@ -48,4 +48,4 @@ flutter_native_splash:
 
   android_12:
     color: "#BF360C"
-    image: assets/images/burguer.jpg
+    image: assets/images/burguer.jpg

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/page_content.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
 import 'package:romeu_lanches_mobile/components/top_title.dart';
+import 'package:romeu_lanches_mobile/core/config/store_brand.dart';
 import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
 import 'package:romeu_lanches_mobile/features/account/components/account_action.dart';
 import 'package:romeu_lanches_mobile/features/account/components/schedule_row.dart';
@@ -142,10 +143,7 @@ class AccountPage extends StatelessWidget {
                       )
                     else
                       for (final row in hours)
-                        ScheduleRow(
-                          hours: row,
-                          isToday: row.weekday == today,
-                        ),
+                        ScheduleRow(hours: row, isToday: row.weekday == today),
                   ],
                 ),
               ),
@@ -178,6 +176,17 @@ class AccountPage extends StatelessWidget {
                     ),
                   ),
                 ),
+              const SizedBox(height: 16),
+              Center(
+                child: Text(
+                  'Desenvolvido por ${StoreBrand.developer}',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0XFFB8A293),
+                  ),
+                ),
+              ),
               const SizedBox(height: 16),
             ],
           );

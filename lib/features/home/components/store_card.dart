@@ -18,6 +18,7 @@ class StoreCard extends SignalWidget {
     final isOpen = store.isOpen.value;
     final info = store.info.value;
     final today = store.todayHours.value;
+    final name = store.name.value;
 
     return Surface(
       child: Row(
@@ -35,7 +36,7 @@ class StoreCard extends SignalWidget {
             ),
             child: Center(
               child: Text(
-                'R',
+                name.isEmpty ? '?' : name[0].toUpperCase(),
                 style: GoogleFonts.bricolageGrotesque(
                   color: Colors.white,
                   fontSize: 22,
@@ -51,7 +52,7 @@ class StoreCard extends SignalWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Romeu Lanches',
+                  name,
                   style: GoogleFonts.bricolageGrotesque(
                     fontSize: 17,
                     fontWeight: FontWeight.w900,
