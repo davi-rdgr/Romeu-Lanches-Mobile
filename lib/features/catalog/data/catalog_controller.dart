@@ -3,6 +3,7 @@ import 'package:romeu_lanches_mobile/features/catalog/data/add_on.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/catalog_repository.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/menu_category.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/menu_item.dart';
+import 'package:romeu_lanches_mobile/features/catalog/data/promotion.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class CatalogController {
@@ -11,6 +12,10 @@ class CatalogController {
   CatalogController(this._repository);
 
   final categories = signal<List<MenuCategory>>([]);
+
+  /// Promoções vigentes para o card principal (vazia sem promoção ou com o
+  /// backend antigo, que não tem a rota).
+  final promotions = signal<List<Promotion>>([]);
   final selectedCategoryId = signal<String?>(null);
   final searchText = signal('');
   final isLoading = signal(false);
@@ -58,13 +63,34 @@ class CatalogController {
   );
 
   late final isEmpty = computed(
-    () => !isLoading.value && errorMessage.value == null && allItems.value.isEmpty,
+    () =>
+        !isLoading.value &&
+        errorMessage.value == null &&
+        allItems.value.isEmpty,
   );
+
+  Future<void> _loadPromotions() async {
+    try {
+      promotions.value = await _repository.fetchPromotions();
+    } on ApiException {
+      promotions.value = const [];
+    }
+  }
+
+  /// Item do cardápio de uma promoção (para abrir os detalhes ao tocar no card).
+  MenuItem? itemOf(Promotion promotion) {
+    for (final item in allItems.value) {
+      if (item.id == promotion.productId) return item;
+    }
+    return null;
+  }
 
   Future<void> load() async {
     if (isLoading.value) return;
     isLoading.value = true;
     errorMessage.value = null;
+    // À parte: se falhar, o card cai no destaque de sempre e o cardápio carrega.
+    _loadPromotions();
     try {
       final result = await _repository.fetchMenu();
       categories.value = result;
@@ -128,6 +154,7 @@ class CatalogController {
     isSearching.dispose();
     searchResults.dispose();
     highlightedItems.dispose();
+    promotions.dispose();
     isEmpty.dispose();
   }
 }

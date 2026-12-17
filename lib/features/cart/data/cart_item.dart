@@ -23,7 +23,7 @@ class CartItem {
   /// Preco do produto + adicionais. So para exibicao: o total que vale e o que
   /// o servidor calcula em `POST /app/pedidos` (o front nunca envia preco).
   double get unitPrice =>
-      product.price + addOns.fold(0.0, (sum, addOn) => sum + addOn.price);
+      product.effectivePrice + addOns.fold(0.0, (sum, addOn) => sum + addOn.price);
 
   double get subtotal => unitPrice * quantity;
 

@@ -1,17 +1,20 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
 import 'package:romeu_lanches_mobile/features/catalog/components/product_image.dart';
+import 'package:romeu_lanches_mobile/features/catalog/data/menu_item.dart';
+import 'package:romeu_lanches_mobile/features/catalog/data/promotion.dart';
 import 'package:romeu_lanches_mobile/features/catalog/view/product_details_page.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
-/// Destaque da home.
+/// Card principal da home.
 ///
-/// A API nao tem promocao nem preco "de/por" — nao ha campo para isso no
-/// cadastro do produto. Para nao anunciar um desconto que nao existe, o banner
-/// mostra o item mais caro do cardapio (tipicamente o "serve a galera") com o
-/// preco real.
+/// Com promoções cadastradas no painel: carrossel das que estão valendo, com o
+/// preço cheio riscado (o desconto é aplicado pelo backend no pedido). Sem
+/// promoção: destaque do item mais caro do cardápio, com o preço real.
 class PromoBanner extends SignalWidget {
   const PromoBanner({super.key});
 
@@ -20,6 +23,13 @@ class PromoBanner extends SignalWidget {
     final catalog = deps.catalogFullDependencies.catalog;
     final items = catalog.allItems.value;
     if (items.isEmpty) return const SizedBox.shrink();
+
+    // Só as promoções cujo item está no cardápio (dá para abrir e pedir).
+    final slides = [
+      for (final promo in catalog.promotions.value)
+        if (catalog.itemOf(promo) case final item?) (promo: promo, item: item),
+    ];
+    if (slides.isNotEmpty) return PromoCarousel(slides: slides);
 
     final highlight = items.reduce(
       (biggest, item) => item.price > biggest.price ? item : biggest,
@@ -110,6 +120,223 @@ class PromoBanner extends SignalWidget {
               width: 96,
               height: 96,
               child: ProductImage(imageUrl: highlight.categoryImageUrl),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Carrossel das promoções: passa sozinho a cada 5 s e para quando o cliente
+/// arrasta. Bolinhas embaixo mostram em qual está.
+class PromoCarousel extends StatefulWidget {
+  final List<({Promotion promo, MenuItem item})> slides;
+
+  const PromoCarousel({super.key, required this.slides});
+
+  @override
+  State<PromoCarousel> createState() => _PromoCarouselState();
+}
+
+class _PromoCarouselState extends State<PromoCarousel> {
+  static const _interval = Duration(seconds: 5);
+
+  final _pages = PageController();
+  Timer? _timer;
+  int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _restartTimer();
+  }
+
+  @override
+  void didUpdateWidget(covariant PromoCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_index >= widget.slides.length) _index = 0;
+    _restartTimer();
+  }
+
+  void _restartTimer() {
+    _timer?.cancel();
+    if (widget.slides.length < 2) return;
+    _timer = Timer.periodic(_interval, (_) {
+      if (!mounted || !_pages.hasClients) return;
+      final next = (_index + 1) % widget.slides.length;
+      _pages.animateToPage(
+        next,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final slides = widget.slides;
+    return Column(
+      children: [
+        SizedBox(
+          height: 176,
+          child: NotificationListener<ScrollStartNotification>(
+            onNotification: (n) {
+              // Arrastou com o dedo: reinicia a contagem para não pular logo.
+              if (n.dragDetails != null) _restartTimer();
+              return false;
+            },
+            child: PageView.builder(
+              controller: _pages,
+              itemCount: slides.length,
+              onPageChanged: (i) => setState(() => _index = i),
+              itemBuilder: (context, i) => _PromoSlide(
+                promo: slides[i].promo,
+                onTap: () => openProductDetails(context, slides[i].item),
+              ),
+            ),
+          ),
+        ),
+        if (slides.length > 1) ...[
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 0; i < slides.length; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  width: i == _index ? 18 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: i == _index
+                        ? const Color(0XFFE23725)
+                        : const Color(0XFFE8D5C7),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _PromoSlide extends StatelessWidget {
+  final Promotion promo;
+  final VoidCallback onTap;
+
+  const _PromoSlide({required this.promo, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final subtitle = promo.description.isNotEmpty
+        ? promo.description
+        : promo.productName;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 1),
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0XFFE23725), Color(0XFFF97316)],
+          ),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFD43B),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      'PROMOÇÃO −${promo.discountPercent}%',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0XFF7A2A00),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  // Encolhe para uma linha se faltar altura.
+                  Flexible(
+                    child: Text(
+                      promo.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.bricolageGrotesque(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        height: 1.1,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0XFFFFE3D6),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    children: [
+                      Text(
+                        formatMoney(promo.promoPrice),
+                        style: GoogleFonts.bricolageGrotesque(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: const Color(0xFFFFD43B),
+                        ),
+                      ),
+                      Text(
+                        formatMoney(promo.originalPrice),
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0XFFFFE3D6),
+                          decoration: TextDecoration.lineThrough,
+                          decorationColor: const Color(0XFFFFE3D6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 14),
+            SizedBox(
+              width: 96,
+              height: 96,
+              child: ProductImage(imageUrl: promo.imageUrl),
             ),
           ],
         ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
+import 'package:romeu_lanches_mobile/features/catalog/components/item_price.dart';
 import 'package:romeu_lanches_mobile/features/catalog/components/product_image.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/menu_item.dart';
 
@@ -58,14 +58,7 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Text(
-                      formatMoney(item.price),
-                      style: GoogleFonts.bricolageGrotesque(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w900,
-                        color: const Color(0xFFE23725),
-                      ),
-                    ),
+                    ItemPrice(item: item, fontSize: 15),
                   ],
                 ),
               ),

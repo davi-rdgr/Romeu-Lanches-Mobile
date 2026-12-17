@@ -6,6 +6,7 @@ import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
 import 'package:romeu_lanches_mobile/core/network/api_exception.dart';
 import 'package:romeu_lanches_mobile/features/cart/components/cart_toast.dart';
 import 'package:romeu_lanches_mobile/features/cart/components/quantity_button.dart';
+import 'package:romeu_lanches_mobile/features/catalog/components/item_price.dart';
 import 'package:romeu_lanches_mobile/features/catalog/components/product_image.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/add_on.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/menu_item.dart';
@@ -76,7 +77,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       _addOns.where((addOn) => _selectedAddOnIds.contains(addOn.id)).toList();
 
   double get _unitPrice =>
-      widget.product.price +
+      widget.product.effectivePrice +
       _selectedAddOns.fold(0.0, (sum, addOn) => sum + addOn.price);
 
   double get _total => _unitPrice * _quantity;
@@ -159,14 +160,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                     ),
                   const SizedBox(height: 12),
-                  Text(
-                    formatMoney(product.price),
-                    style: GoogleFonts.bricolageGrotesque(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      color: const Color(0xFFE23725),
-                    ),
-                  ),
+                  ItemPrice(item: product, fontSize: 20),
                   if (!product.available) ...[
                     const SizedBox(height: 12),
                     _unavailableBanner(),
@@ -295,7 +289,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               ),
             ),
           ),
-          TextButton(onPressed: _loadAddOns, child: const Text('Tentar de novo')),
+          TextButton(
+            onPressed: _loadAddOns,
+            child: const Text('Tentar de novo'),
+          ),
         ],
       );
     }
@@ -411,10 +408,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           ),
         ),
       ),
-      QuantityButton(
-        icon: Icons.add,
-        onTap: () => setState(() => _quantity++),
-      ),
+      QuantityButton(icon: Icons.add, onTap: () => setState(() => _quantity++)),
     ],
   );
 }

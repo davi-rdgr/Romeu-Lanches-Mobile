@@ -18,6 +18,15 @@ class MenuItem {
   final String? categoryImageUrl;
   final int order;
 
+  /// Preço da promoção vigente (`precoPromocional`), ou `null` sem promoção.
+  /// É informativo: quem aplica o desconto é o backend, no pedido.
+  final double? promoPrice;
+
+  bool get hasPromo => promoPrice != null && promoPrice! < price;
+
+  /// O preço que vale agora (promocional quando houver).
+  double get effectivePrice => hasPromo ? promoPrice! : price;
+
   const MenuItem({
     required this.id,
     required this.categoryId,
@@ -29,6 +38,7 @@ class MenuItem {
     this.imageUrl,
     this.categoryImageUrl,
     this.order = 0,
+    this.promoPrice,
   });
 
   factory MenuItem.fromJson(
@@ -45,6 +55,7 @@ class MenuItem {
     imageUrl: blankToNull(json['imagemUrl'] as String?),
     categoryImageUrl: blankToNull(categoryImageUrl),
     order: (json['ordem'] as num?)?.toInt() ?? 0,
+    promoPrice: (json['precoPromocional'] as num?)?.toDouble(),
   );
 }
 
