@@ -8,7 +8,8 @@ import 'package:signals_flutter/signals_flutter.dart';
 
 /// Notificações do cliente: registra o aparelho no backend (quem recebe o quê
 /// é decidido lá), guarda a preferência de promoções e pede a permissão na
-/// hora certa — depois do primeiro pedido, quando o cliente entende para quê.
+/// primeira abertura. Aceitar as notificações liga as promoções, que o cliente
+/// pode desligar na aba Conta.
 class NotificationsController {
   static const _boxName = 'notificacoes';
   static const _keyPromos = 'aceitaPromocoes';
@@ -81,19 +82,31 @@ class NotificationsController {
     _registeredToken = null;
   }
 
-  /// Primeira abertura do app: pede a permissão uma vez só.
+  /// Primeira abertura do app: pede a permissão uma vez só. Quem já tinha
+  /// respondido antes desta versão e nunca mexeu na chave de promoções passa
+  /// pela mesma regra (se a permissão já foi dada, o Android não pergunta de novo).
   Future<void> askOnFirstOpen() async {
-    if (_box.get(_keyAsked, defaultValue: false) as bool) return;
+    final asked = _box.get(_keyAsked, defaultValue: false) as bool;
+    if (asked && _box.containsKey(_keyPromos)) return;
     await _box.put(_keyAsked, true);
-    await _push.requestPermission();
-    await syncDevice();
+    await _askPermission();
   }
 
   /// Depois de um pedido: se ainda não pediu (ex.: abriu antes desta versão).
   Future<void> afterOrderPlaced() async {
     if (_box.get(_keyAsked, defaultValue: false) as bool) return;
     await _box.put(_keyAsked, true);
-    await _push.requestPermission();
+    await _askPermission();
+  }
+
+  /// Aceitou as notificações e nunca escolheu na chave: promoções ligadas
+  /// (desliga na aba Conta). Escolha feita na chave nunca é sobrescrita.
+  Future<void> _askPermission() async {
+    final granted = await _push.requestPermission();
+    if (granted && !_box.containsKey(_keyPromos)) {
+      acceptsPromos.value = true;
+      await _box.put(_keyPromos, true);
+    }
     await syncDevice();
   }
 

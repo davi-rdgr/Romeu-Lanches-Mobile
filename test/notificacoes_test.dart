@@ -13,6 +13,7 @@ import 'package:romeu_lanches_mobile/features/notifications/data/push_messaging.
 class _PushFalso implements PushMessaging {
   String? tokenAtual = 'fcm-token-1';
   int pedidosDePermissao = 0;
+  bool permite = true;
   final refresh = StreamController<String>.broadcast();
 
   @override
@@ -24,7 +25,7 @@ class _PushFalso implements PushMessaging {
   @override
   Future<bool> requestPermission() async {
     pedidosDePermissao++;
-    return true;
+    return permite;
   }
 
   @override
