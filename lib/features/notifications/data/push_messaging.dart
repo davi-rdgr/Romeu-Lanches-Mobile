@@ -20,6 +20,17 @@ abstract interface class PushMessaging {
 
   /// Tipo (`PEDIDO`, `PROMOCAO`) da notificação que abriu o app, uma vez por toque.
   Stream<String> get onOpened;
+
+  /// Notificação que chegou com o app aberto (o app mostra um aviso no topo).
+  Stream<ForegroundMessage> get onForeground;
+}
+
+/// Título, texto e tipo de uma notificação recebida com o app aberto.
+class ForegroundMessage {
+  final String? title;
+  final String? body;
+  final String? type;
+  const ForegroundMessage({this.title, this.body, this.type});
 }
 
 /// Sem Firebase: nada a registrar, nada chega.
@@ -37,6 +48,9 @@ class NoPushMessaging implements PushMessaging {
 
   @override
   Stream<String> get onOpened => const Stream.empty();
+
+  @override
+  Stream<ForegroundMessage> get onForeground => const Stream.empty();
 }
 
 class FirebasePushMessaging implements PushMessaging {
@@ -49,9 +63,19 @@ class FirebasePushMessaging implements PushMessaging {
     importance: Importance.high,
   );
 
+  /// Com o app aberto o aviso visível é o do próprio app (no topo); a
+  /// notificação vai só para a bandeja, sem som nem pop-up, para não duplicar.
+  static const _quietChannel = AndroidNotificationChannel(
+    'pedidos_app_aberto',
+    'Avisos com o app aberto',
+    description: 'Cópia na bandeja dos avisos mostrados dentro do app',
+    importance: Importance.low,
+  );
+
   final FirebaseMessaging _fcm;
   final _local = FlutterLocalNotificationsPlugin();
   final _opened = StreamController<String>.broadcast();
+  final _foreground = StreamController<ForegroundMessage>.broadcast();
 
   FirebasePushMessaging([FirebaseMessaging? fcm])
     : _fcm = fcm ?? FirebaseMessaging.instance {
@@ -83,6 +107,12 @@ class FirebasePushMessaging implements PushMessaging {
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.createNotificationChannel(_channel);
+      await _local
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.createNotificationChannel(_quietChannel);
+      debugPrint('Notificações locais prontas');
     } catch (e) {
       debugPrint('Notificações locais indisponíveis: $e');
     }
@@ -90,7 +120,15 @@ class FirebasePushMessaging implements PushMessaging {
 
   Future<void> _showForeground(RemoteMessage message) async {
     final n = message.notification;
+    debugPrint('Notificação com o app aberto: ${n?.title} | ${message.data}');
     if (n == null) return;
+    _foreground.add(
+      ForegroundMessage(
+        title: n.title,
+        body: n.body,
+        type: message.data['tipo'] as String?,
+      ),
+    );
     // Mesma tag do servidor: o status novo do pedido substitui o anterior.
     final tag = message.data['tag'] as String?;
     try {
@@ -101,11 +139,11 @@ class FirebasePushMessaging implements PushMessaging {
         payload: message.data['tipo'] as String?,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            _channel.id,
-            _channel.name,
-            channelDescription: _channel.description,
-            importance: Importance.high,
-            priority: Priority.high,
+            _quietChannel.id,
+            _quietChannel.name,
+            channelDescription: _quietChannel.description,
+            importance: Importance.low,
+            priority: Priority.low,
             icon: 'ic_notification',
             color: const Color(0xFFE23725),
             tag: tag,
@@ -153,4 +191,7 @@ class FirebasePushMessaging implements PushMessaging {
 
   @override
   Stream<String> get onOpened => _opened.stream;
+
+  @override
+  Stream<ForegroundMessage> get onForeground => _foreground.stream;
 }

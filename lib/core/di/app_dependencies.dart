@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/features/notifications/components/push_banner.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:romeu_lanches_mobile/core/di/addresses_full_dependencies.dart';
@@ -62,6 +63,15 @@ class AppDependencies {
     // Tocou na notificação: pedido abre a aba Pedidos; promoção, o início.
     push.onOpened.listen((type) {
       scaffoldFullDependencies.scaffold.goTo(type == 'PEDIDO' ? 2 : 0);
+    });
+    // Chegou com o app aberto: aviso no topo; tocar leva ao mesmo lugar.
+    push.onForeground.listen((m) {
+      showPushBanner(
+        appNavigatorKey.currentState?.overlay,
+        m,
+        onTap: () =>
+            scaffoldFullDependencies.scaffold.goTo(m.type == 'PEDIDO' ? 2 : 0),
+      );
     });
 
     realtime = RealtimeClient(

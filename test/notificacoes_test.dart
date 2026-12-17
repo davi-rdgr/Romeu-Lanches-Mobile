@@ -29,6 +29,9 @@ class _PushFalso implements PushMessaging {
 
   @override
   Stream<String> get onOpened => const Stream.empty();
+
+  @override
+  Stream<ForegroundMessage> get onForeground => const Stream.empty();
 }
 
 /// Registro do aparelho, preferência de promoções e permissão.

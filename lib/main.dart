@@ -6,12 +6,15 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/config/app_environment.dart';
 import 'core/config/store_brand.dart';
 import 'core/di/app_dependencies.dart';
+import 'features/notifications/components/push_banner.dart';
 import 'features/notifications/data/push_messaging.dart';
 import 'splash_screen.dart';
 
 void main() async {
   // Le o ENV logo de cara: valor invalido quebra aqui, nao na primeira chamada.
-  debugPrint('Ambiente: ${AppEnvironment.current.label} (${AppEnvironment.baseUrl})');
+  debugPrint(
+    'Ambiente: ${AppEnvironment.current.label} (${AppEnvironment.baseUrl})',
+  );
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await initializeDateFormatting('pt_BR');
@@ -58,14 +61,13 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: appNavigatorKey,
       title: StoreBrand.name,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: Color(0XFFFFF7F0),
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Color(0XFFFFF7F0),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Color(0XFFFFF7F0)),
       ),
       // Selo "LOCAL"/"HML" fora de producao: denuncia um build apontando para
       // o backend errado antes de ele chegar na mao do cliente.
