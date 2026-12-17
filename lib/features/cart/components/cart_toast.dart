@@ -33,7 +33,7 @@ class _CartToastState extends State<_CartToast>
     );
     _opacity = CurvedAnimation(parent: _ctrl, curve: Curves.easeOut);
     _slide = Tween<Offset>(
-      begin: const Offset(0.3, 0),
+      begin: const Offset(0, 0.6),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
 
@@ -54,38 +54,48 @@ class _CartToastState extends State<_CartToast>
 
   @override
   Widget build(BuildContext context) {
-    final top = MediaQuery.of(context).padding.top + 12;
+    // Embaixo, acima da barra de navegação: o topo fica livre para o ícone do
+    // carrinho. IgnorePointer deixa tocar no que estiver por trás.
+    final bottom = MediaQuery.of(context).padding.bottom + 96;
     return Positioned(
-      top: top,
-      right: 16,
-      child: SlideTransition(
-        position: _slide,
-        child: FadeTransition(
-          opacity: _opacity,
-          child: Material(
-            elevation: 6,
-            borderRadius: BorderRadius.circular(12),
-            color: const Color(0xFF2A1810),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.check_circle,
-                    color: Color(0xFF4CAF50),
-                    size: 16,
+      left: 0,
+      right: 0,
+      bottom: bottom,
+      child: IgnorePointer(
+        child: Center(
+          child: SlideTransition(
+            position: _slide,
+            child: FadeTransition(
+              opacity: _opacity,
+              child: Material(
+                elevation: 6,
+                borderRadius: BorderRadius.circular(12),
+                color: const Color(0xFF2A1810),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Adicionado ao carrinho',
-                    style: GoogleFonts.plusJakartaSans(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.check_circle,
+                        color: Color(0xFF4CAF50),
+                        size: 16,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Adicionado ao carrinho',
+                        style: GoogleFonts.plusJakartaSans(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
