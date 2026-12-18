@@ -116,7 +116,9 @@ class AccountPage extends StatelessWidget {
                       ),
                     ),
                     subtitle: Text(
-                      'Avisos do seu pedido chegam sempre.',
+                      session == null
+                          ? 'Entre para receber também os avisos do seu pedido.'
+                          : 'Avisos do seu pedido chegam sempre.',
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 11,
                         fontWeight: FontWeight.w500,

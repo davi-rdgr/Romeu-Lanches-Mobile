@@ -25,6 +25,7 @@ class NotificationsController {
 
   NotificationsController(this._api, this._push, this._box) {
     acceptsPromos.value = _box.get(_keyPromos, defaultValue: false) as bool;
+    _refreshSub = _push.onTokenRefresh.listen((_) => syncDevice());
   }
 
   static Future<Box> openBox() => Hive.openBox(_boxName);
@@ -34,27 +35,22 @@ class NotificationsController {
 
   bool _loggedIn = false;
 
-  /// Sessão mudou: ao entrar, registra o aparelho; ao sair (401), esquece.
+  /// Sessão mudou (também na abertura do app). Logado, o aparelho fica com a
+  /// conta (avisos de pedido e promoções); sem login, só com as promoções.
   Future<void> onSessionChanged({required bool loggedIn}) async {
     _loggedIn = loggedIn;
-    if (!loggedIn) {
-      _registeredToken = null;
-      await _refreshSub?.cancel();
-      _refreshSub = null;
-      return;
-    }
-    _refreshSub ??= _push.onTokenRefresh.listen((_) => syncDevice());
+    if (!loggedIn) _registeredToken = null;
     await syncDevice();
   }
 
   /// Envia token + preferência ao backend. Silencioso: falha não atrapalha o app.
   Future<void> syncDevice() async {
-    if (!_loggedIn) return;
     final token = await _push.token();
     if (token == null) return;
     try {
       await _api.put(
-        '/app/dispositivos',
+        _loggedIn ? '/app/dispositivos' : '/public/dispositivos',
+        authenticated: _loggedIn,
         body: {
           'token': token,
           'plataforma': 'android',

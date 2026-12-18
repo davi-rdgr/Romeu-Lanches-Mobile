@@ -38,6 +38,28 @@ class AuthController {
     }
   }
 
+  bool _renewing = false;
+
+  /// Renova o token se ele tem mais de um dia (ao abrir e ao voltar para o
+  /// app). Quem usa o app não precisa entrar de novo; quem some por mais que a
+  /// validade (90 dias) entra de novo. Falha de rede ou backend antigo: fica
+  /// com o token atual; 401 já desloga pelo ApiClient.
+  Future<void> renewIfNeeded() async {
+    final current = session.value;
+    if (current == null || !current.shouldRenew || _renewing) return;
+    _renewing = true;
+    try {
+      final renewed = await _repository.renew(current);
+      if (session.value?.token != current.token) return; // saiu ou trocou no meio
+      session.value = renewed;
+      await _storage.write(renewed);
+    } catch (_) {
+      // Tenta de novo na próxima abertura.
+    } finally {
+      _renewing = false;
+    }
+  }
+
   /// Roda antes de apagar a sessão, ainda com o token de acesso (ex.: tirar o
   /// aparelho das notificações desta conta).
   Future<void> Function()? beforeLogout;

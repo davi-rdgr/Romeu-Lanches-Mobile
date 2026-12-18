@@ -34,8 +34,11 @@ class ApiClient {
     bool authenticated = true,
   }) => _send('POST', path, body: body, authenticated: authenticated);
 
-  Future<dynamic> put(String path, {Object? body}) =>
-      _send('PUT', path, body: body, authenticated: true);
+  Future<dynamic> put(
+    String path, {
+    Object? body,
+    bool authenticated = true,
+  }) => _send('PUT', path, body: body, authenticated: authenticated);
 
   Future<dynamic> patch(String path, {Object? body}) =>
       _send('PATCH', path, body: body, authenticated: true);
@@ -66,7 +69,7 @@ class ApiClient {
       if (token == null) {
         throw const ApiException(
           statusCode: 401,
-          message: 'Sessao expirada. Entre novamente.',
+          message: 'Sessão expirada. Entre novamente.',
         );
       }
       request.headers['Authorization'] = 'Bearer $token';
@@ -137,7 +140,7 @@ class ApiClient {
   String _fallbackMessage(int statusCode, String? code) {
     if (code == 'NAO_CADASTRADO') return 'CPF não cadastrado.';
     return switch (statusCode) {
-      401 => 'Sessao expirada. Entre novamente.',
+      401 => 'Sessão expirada. Entre novamente.',
       403 => 'Você não tem permissão para essa ação.',
       404 => 'Não encontrado.',
       >= 500 => 'O servidor falhou. Tente novamente em instantes.',

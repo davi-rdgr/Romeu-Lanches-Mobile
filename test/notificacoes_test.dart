@@ -75,13 +75,25 @@ void main() {
     expect(body['aceitaPromocoes'], isFalse);
   });
 
-  test('sem login ou sem token, não chama o backend', () async {
-    final c = controller();
-    await c.syncDevice();
-    expect(requests, isEmpty);
+  test(
+    'sem login, registra pela rota pública (só promoções), sem token de acesso',
+    () async {
+      final c = controller();
+      await c.onSessionChanged(loggedIn: false);
 
+      final req = requests.single;
+      expect(req.method, 'PUT');
+      expect(req.url.path, '/public/dispositivos');
+      expect(req.headers['Authorization'], isNull);
+      expect(jsonDecode(req.body)['token'], 'fcm-token-1');
+    },
+  );
+
+  test('sem token do Firebase, não chama o backend', () async {
     push.tokenAtual = null;
+    final c = controller();
     await c.onSessionChanged(loggedIn: true);
+    await c.onSessionChanged(loggedIn: false);
     expect(requests, isEmpty);
   });
 
@@ -137,6 +149,17 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     expect(jsonDecode(requests.single.body)['token'], 'fcm-token-2');
+  });
+
+  test('depois do logout, o aparelho volta para a rota pública', () async {
+    final c = controller();
+    await c.onSessionChanged(loggedIn: true);
+    await c.beforeLogout();
+    requests.clear();
+
+    await c.onSessionChanged(loggedIn: false);
+    expect(requests.single.url.path, '/public/dispositivos');
+    expect(requests.single.headers['Authorization'], isNull);
   });
 
   test('logout tira o aparelho, ainda com o token de acesso', () async {

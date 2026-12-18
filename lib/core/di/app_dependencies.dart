@@ -60,6 +60,8 @@ class AppDependencies {
       notificationsBox ?? Hive.box('notificacoes'),
     );
     authFullDependencies.auth.beforeLogout = notifications.beforeLogout;
+    // Sessão deslizante: troca o token por um novo ao abrir o app.
+    authFullDependencies.auth.renewIfNeeded();
     // Tocou na notificação: pedido abre a aba Pedidos; promoção, o início.
     push.onOpened.listen((type) {
       scaffoldFullDependencies.scaffold.goTo(type == 'PEDIDO' ? 2 : 0);
@@ -120,6 +122,7 @@ class AppDependencies {
   /// suspenso e os dados envelhecem: reconecta e revalida o que muda sozinho no
   /// servidor (status dos pedidos e a loja estar aberta).
   void handleAppResumed() {
+    authFullDependencies.auth.renewIfNeeded();
     realtime.reconnectIfNeeded();
     storeFullDependencies.store.refreshIsOpen();
     if (authFullDependencies.auth.isLoggedIn.value) {

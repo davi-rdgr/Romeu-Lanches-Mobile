@@ -18,7 +18,7 @@ class SessionStorage {
     if (raw is! Map) return null;
     try {
       final session = Session.fromJson(raw);
-      // Token de 24h sem refresh: se ja venceu, nao adianta carregar.
+      // Token vencido (ficou mais que a validade sem abrir o app): entra de novo.
       if (session.isExpired) {
         _box.delete(_key);
         return null;

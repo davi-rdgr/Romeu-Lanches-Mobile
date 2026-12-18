@@ -13,8 +13,11 @@ class Session {
   /// `/topic/cliente/{clienteId}` no WebSocket.
   final String? clienteId;
 
-  /// `exp` do JWT (24h por padrao). Nao ha refresh token.
+  /// `exp` do JWT (90 dias; o app renova sozinho, ver `AuthController`).
   final DateTime? expiresAt;
+
+  /// `iat` do JWT: quando o token foi emitido.
+  final DateTime? issuedAt;
 
   const Session({
     required this.token,
@@ -23,6 +26,7 @@ class Session {
     required this.phone,
     this.clienteId,
     this.expiresAt,
+    this.issuedAt,
   });
 
   factory Session.fromLogin({
@@ -33,6 +37,7 @@ class Session {
   }) {
     final claims = _decodeClaims(token);
     final exp = claims?['exp'];
+    final iat = claims?['iat'];
     return Session(
       token: token,
       name: name,
@@ -42,8 +47,16 @@ class Session {
       expiresAt: exp is int
           ? DateTime.fromMillisecondsSinceEpoch(exp * 1000)
           : null,
+      issuedAt: iat is int
+          ? DateTime.fromMillisecondsSinceEpoch(iat * 1000)
+          : null,
     );
   }
+
+  /// Token com mais de um dia: hora de trocar por um novo (sessão deslizante).
+  bool get shouldRenew =>
+      issuedAt == null ||
+      DateTime.now().difference(issuedAt!) > const Duration(days: 1);
 
   bool get isExpired =>
       expiresAt != null && DateTime.now().isAfter(expiresAt!);

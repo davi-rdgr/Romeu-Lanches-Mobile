@@ -37,6 +37,12 @@ class AuthRepository {
     return _sessionFrom(json, cpf: cpf, phone: phone);
   }
 
+  /// Troca o token atual por um novo com a validade cheia. 404 = backend antigo.
+  Future<Session> renew(Session current) async {
+    final json = await _api.post('/app/sessao/renovar', authenticated: true);
+    return _sessionFrom(json, cpf: current.cpf, phone: current.phone);
+  }
+
   Session _sessionFrom(
     dynamic json, {
     required String cpf,
