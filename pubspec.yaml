@@ -45,10 +45,12 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/images/burguer.jpg"
 
+# Tela nativa (antes do Flutter): só a cor. O logo entra em alta, animado, na
+# SplashScreen do Flutter; o ícone de 350 px ficava grande e borrado aqui.
 flutter_native_splash:
   color: "#BF360C"
-  image: assets/images/burguer.jpg
+  image: assets/splash/transparente.png
 
   android_12:
     color: "#BF360C"
-    image: assets/images/burguer.jpg
+    image: assets/splash/transparente.png
