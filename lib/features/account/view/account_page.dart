@@ -1,3 +1,5 @@
+import 'package:romeu_lanches_mobile/components/whatsapp_button.dart';
+import 'package:romeu_lanches_mobile/core/support/whatsapp.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -128,6 +130,40 @@ class AccountPage extends StatelessWidget {
                   ),
                 ),
               ),
+              if (deps.storeFullDependencies.store.whatsapp.value
+                  case final whatsapp?) ...[
+                const SizedBox(height: 14),
+                Surface(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Ajuda',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0XFF2A1810),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Dúvida sobre pedido, cardápio ou entrega? Fale direto '
+                        'com a loja: ${formatWhatsApp(whatsapp)}.',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0XFF9A7E6A),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      WhatsAppButton(
+                        number: whatsapp,
+                        message: 'Olá! Vim pelo app.',
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               Surface(
                 padding: EdgeInsets.zero,

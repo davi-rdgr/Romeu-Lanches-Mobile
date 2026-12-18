@@ -17,6 +17,9 @@ class StoreController {
   /// Logo enviado pelo admin no painel; `null` = mostra a inicial do nome.
   final logoUrl = signal<String?>(null);
 
+  /// WhatsApp da loja (só dígitos, com DDI); `null` = a loja não cadastrou.
+  final whatsapp = signal<String?>(null);
+
   final isOpen = signal(false);
   final info = signal<StoreInfo?>(null);
   final hours = signal<List<BusinessHours>>([]);
@@ -77,6 +80,7 @@ class StoreController {
       final loaded = await _repository.fetchIdentity();
       if (loaded.name != null) name.value = loaded.name!;
       logoUrl.value = loaded.logoUrl;
+      whatsapp.value = loaded.whatsapp;
     } catch (_) {
       // Backend sem a rota, fora do ar ou resposta inesperada: mantém o nome do build.
     }
@@ -98,6 +102,7 @@ class StoreController {
   void dispose() {
     name.dispose();
     logoUrl.dispose();
+    whatsapp.dispose();
     isOpen.dispose();
     info.dispose();
     hours.dispose();

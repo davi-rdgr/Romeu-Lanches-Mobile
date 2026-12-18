@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/whatsapp_button.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -79,6 +80,15 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
                           ],
                           _itemsCard(order),
                           const SizedBox(height: 14),
+                          if (store.whatsapp.value case final whatsapp?) ...[
+                            WhatsAppButton(
+                              number: whatsapp,
+                              label: 'Falar com a loja sobre este pedido',
+                              message:
+                                  'Olá! Sobre o meu pedido #${order.number}:',
+                            ),
+                            const SizedBox(height: 14),
+                          ],
                           _actions(),
                           const SizedBox(height: 16),
                         ],

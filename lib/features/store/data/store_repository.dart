@@ -16,7 +16,8 @@ class StoreRepository {
 
   /// Nome e logo cadastrados (`/public/loja/identidade`). Campos `null` quando
   /// a loja não preencheu; a rota dá 404 no backend anterior ao multi-loja.
-  Future<({String? name, String? logoUrl})> fetchIdentity() async {
+  Future<({String? name, String? logoUrl, String? whatsapp})>
+  fetchIdentity() async {
     final json =
         await _api.get('/public/loja/identidade') as Map<String, dynamic>;
     String? clean(Object? v) {
@@ -24,7 +25,11 @@ class StoreRepository {
       return (s == null || s.isEmpty) ? null : s;
     }
 
-    return (name: clean(json['nome']), logoUrl: clean(json['logoUrl']));
+    return (
+      name: clean(json['nome']),
+      logoUrl: clean(json['logoUrl']),
+      whatsapp: clean(json['whatsapp']),
+    );
   }
 
   Future<StoreInfo> fetchInfo() async {
