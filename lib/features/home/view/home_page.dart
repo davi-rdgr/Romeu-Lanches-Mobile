@@ -103,9 +103,13 @@ class HomePage extends SignalWidget {
               SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    SectionTitle('Mais pedidos'),
-                    SizedBox(height: 10),
+                  children: [
+                    SectionTitle(
+                      catalog.highlightIsRanking.value
+                          ? 'Mais pedidos'
+                          : 'Destaques',
+                    ),
+                    const SizedBox(height: 10),
                   ],
                 ),
               ),

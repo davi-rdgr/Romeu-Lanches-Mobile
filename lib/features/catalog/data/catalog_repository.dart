@@ -36,6 +36,16 @@ class CatalogRepository {
         .toList(growable: false);
   }
 
+  /// Ids dos produtos mais vendidos de verdade (pedidos concluídos dos últimos
+  /// 30 dias), do mais vendido para o menos. Backend antigo responde 404.
+  Future<List<String>> fetchBestSellerIds() async {
+    final json = await _api.get('/public/mais-pedidos?limite=12');
+    return (json as List)
+        .cast<Map<String, dynamic>>()
+        .map((e) => e['produtoId'] as String)
+        .toList(growable: false);
+  }
+
   Future<List<AddOn>> fetchAddOns(String productId) async {
     final json = await _api.get('/public/produtos/$productId/adicionais');
     return (json as List)

@@ -16,6 +16,9 @@ class CatalogController {
   /// Promoções vigentes para o card principal (vazia sem promoção ou com o
   /// backend antigo, que não tem a rota).
   final promotions = signal<List<Promotion>>([]);
+  /// Ranking real de vendas (ids). Vazio sem vendas recentes ou com o backend
+  /// antigo: aí a vitrine mostra os primeiros do cardápio como "Destaques".
+  final bestSellerIds = signal<List<String>>([]);
   final selectedCategoryId = signal<String?>(null);
   final searchText = signal('');
   final isLoading = signal(false);
@@ -56,10 +59,27 @@ class CatalogController {
         .toList(growable: false);
   });
 
-  /// A API nao tem flag de destaque; usamos os primeiros itens na ordem que o
-  /// backend definiu (`ordem` de categoria e produto).
+  /// Os mais vendidos que estão no cardápio agora, até 6.
+  late final _bestSellers = computed(() {
+    final byId = {for (final item in allItems.value) item.id: item};
+    return bestSellerIds.value
+        .map((id) => byId[id])
+        .whereType<MenuItem>()
+        .where((item) => item.available)
+        .take(6)
+        .toList(growable: false);
+  });
+
+  /// `true` quando a vitrine é o ranking real ("Mais pedidos"); `false` quando
+  /// cai nos primeiros do cardápio ("Destaques").
+  late final highlightIsRanking = computed(() => _bestSellers.value.isNotEmpty);
+
+  /// Vitrine da tela inicial: o ranking real ou, sem ele, os primeiros itens
+  /// na ordem do cardápio.
   late final highlightedItems = computed(
-    () => allItems.value.take(6).toList(growable: false),
+    () => highlightIsRanking.value
+        ? _bestSellers.value
+        : allItems.value.take(6).toList(growable: false),
   );
 
   late final isEmpty = computed(
@@ -78,6 +98,15 @@ class CatalogController {
     }
   }
 
+  Future<void> _loadBestSellers() async {
+    try {
+      bestSellerIds.value = await _repository.fetchBestSellerIds();
+    } catch (_) {
+      // Sem a rota (backend antigo), fora do ar ou resposta inesperada.
+      bestSellerIds.value = const [];
+    }
+  }
+
   /// Item do cardápio de uma promoção (para abrir os detalhes ao tocar no card).
   MenuItem? itemOf(Promotion promotion) {
     for (final item in allItems.value) {
@@ -92,6 +121,7 @@ class CatalogController {
     errorMessage.value = null;
     // À parte: se falhar, o card cai no destaque de sempre e o cardápio carrega.
     _loadPromotions();
+    _loadBestSellers();
     try {
       final result = await _repository.fetchMenu();
       categories.value = result;
@@ -155,6 +185,9 @@ class CatalogController {
     isSearching.dispose();
     searchResults.dispose();
     highlightedItems.dispose();
+    highlightIsRanking.dispose();
+    _bestSellers.dispose();
+    bestSellerIds.dispose();
     promotions.dispose();
     isEmpty.dispose();
   }
