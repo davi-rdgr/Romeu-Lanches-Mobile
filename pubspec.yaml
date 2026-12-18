@@ -41,17 +41,25 @@ flutter:
   assets:
     - assets/images/
 
+# Ícone do Romeu (dez/2026). Fontes em assets/icon: legado = o desenho original
+# com cantos; adaptativo (Android 8+) = fundo em gradiente + "R" com pão na zona
+# segura; iOS = sem transparência (o iOS arredonda sozinho).
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/burguer.jpg"
+  image_path: "assets/icon/icone_legado.png"
+  adaptive_icon_background: "assets/icon/fundo.png"
+  adaptive_icon_foreground: "assets/icon/frente.png"
+  image_path_ios: "assets/icon/icone_ios.png"
+  remove_alpha_ios: true
+  min_sdk_android: 24
 
 # Tela nativa (antes do Flutter): só a cor. O logo entra em alta, animado, na
 # SplashScreen do Flutter; o ícone de 350 px ficava grande e borrado aqui.
 flutter_native_splash:
-  color: "#BF360C"
+  color: "#FCF4E7"
   image: assets/splash/transparente.png
 
   android_12:
-    color: "#BF360C"
+    color: "#FCF4E7"
     image: assets/splash/transparente.png

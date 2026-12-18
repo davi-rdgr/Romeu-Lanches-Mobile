@@ -20,16 +20,12 @@ class StoreCard extends SignalWidget {
     final today = store.todayHours.value;
     final name = store.name.value;
     final logo = store.logoUrl.value;
-    final initial = Center(
-      child: Text(
-        name.isEmpty ? '?' : name[0].toUpperCase(),
-        style: GoogleFonts.bricolageGrotesque(
-          color: Colors.white,
-          fontSize: 22,
-          fontWeight: FontWeight.w900,
-          fontStyle: FontStyle.italic,
-        ),
-      ),
+    // Sem logo no painel (ou sem rede): o ícone que vem no app.
+    final initial = Image.asset(
+      'assets/images/romeu_icone.png',
+      fit: BoxFit.cover,
+      width: 54,
+      height: 54,
     );
 
     return Surface(
@@ -48,7 +44,7 @@ class StoreCard extends SignalWidget {
               ),
             ),
             // Logo enviado no painel (miniatura de 300 px); sem logo, ou se a
-            // imagem não carregar, fica a inicial do nome.
+            // imagem não carregar, fica o ícone do app.
             child: logo == null
                 ? initial
                 : Image.network(
