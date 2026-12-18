@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/app_text_field.dart';
@@ -65,7 +66,7 @@ class _AddressFormPageState extends State<AddressFormPage> {
           ? 'Informe a rua'
           : null;
       _numberError = _numberController.text.trim().isEmpty
-          ? 'Informe o numero'
+          ? 'Informe o número'
           : null;
       _districtError = _districtController.text.trim().isEmpty
           ? 'Informe o bairro'
@@ -118,14 +119,7 @@ class _AddressFormPageState extends State<AddressFormPage> {
           child: ListView(
             children: [
               const SizedBox(height: 8),
-              IconButton.filledTonal(
-                onPressed: () => Navigator.of(context).pop(false),
-                style: IconButton.styleFrom(
-                  backgroundColor: const Color(0XFFF2E9E0),
-                ),
-                icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
-                color: const Color(0XFF2A1810),
-              ),
+              AppBackButton(onPressed: () => Navigator.of(context).pop(false)),
               const SizedBox(height: 20),
               Text(
                 _isEditing ? 'Editar endereco' : 'Novo endereco',
@@ -155,7 +149,7 @@ class _AddressFormPageState extends State<AddressFormPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _label('Numero'),
+                        _label('Número'),
                         const SizedBox(height: 6),
                         AppTextField(
                           controller: _numberController,
@@ -202,7 +196,7 @@ class _AddressFormPageState extends State<AddressFormPage> {
                 hintText: 'ap 302 (opcional)',
               ),
               const SizedBox(height: 14),
-              _label('Ponto de referencia'),
+              _label('Ponto de referência'),
               const SizedBox(height: 6),
               AppTextField(
                 controller: _referenceController,
@@ -251,7 +245,7 @@ class _AddressFormPageState extends State<AddressFormPage> {
                         ),
                       )
                     : Text(
-                        'Salvar endereco',
+                        'Salvar endereço',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,

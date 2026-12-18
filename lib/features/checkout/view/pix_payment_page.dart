@@ -232,7 +232,7 @@ class _PixPaymentPageState extends State<PixPaymentPage> {
         title: 'Pedido cancelado',
         message:
             'O prazo do PIX venceu sem o pagamento, e o pedido foi cancelado '
-            'automaticamente. Voce pode montar a sacola de novo.',
+            'automaticamente. Você pode montar a sacola de novo.',
       );
     }
 
@@ -241,7 +241,7 @@ class _PixPaymentPageState extends State<PixPaymentPage> {
     if (_error != null) {
       return FeedbackView(
         icon: Icons.qr_code_2_outlined,
-        title: 'Nao foi possivel gerar o PIX',
+        title: 'Não foi possível gerar o PIX',
         message: _error,
         actionLabel: 'Tentar de novo',
         onAction: _loadPayment,

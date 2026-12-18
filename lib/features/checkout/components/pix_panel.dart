@@ -124,7 +124,7 @@ class PixPanel extends StatelessWidget {
         ),
       );
     } catch (_) {
-      return _qrFallback('Nao foi possivel ler o QR Code');
+      return _qrFallback('Não foi possível ler o QR Code');
     }
   }
 
@@ -139,7 +139,7 @@ class PixPanel extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Text(
-          '$message.\nUse o codigo copia e cola abaixo.',
+          '$message.\nUse o código copia e cola abaixo.',
           textAlign: TextAlign.center,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
@@ -175,7 +175,7 @@ class PixPanel extends StatelessWidget {
           onTap: () {
             Clipboard.setData(ClipboardData(text: payment.copyPasteCode));
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Codigo copiado')),
+              const SnackBar(content: Text('Código copiado')),
             );
           },
           child: Text(

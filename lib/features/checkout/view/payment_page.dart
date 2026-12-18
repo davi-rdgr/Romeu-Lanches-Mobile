@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class _PaymentPageState extends State<PaymentPage> {
 
     final parts = [if (note.isNotEmpty) note];
     if (_noChangeNeeded) {
-      parts.add('Nao precisa de troco');
+      parts.add('Não precisa de troco');
     } else {
       final raw = _changeForController.text.trim();
       if (raw.isNotEmpty) parts.add('Troco para R\$ $raw');
@@ -75,7 +76,7 @@ class _PaymentPageState extends State<PaymentPage> {
     final addressId = addresses.selected.value?.id;
 
     if (isDelivery && (addressId == null || addressId.isEmpty)) {
-      _showError('Escolha um endereco de entrega antes de continuar.');
+      _showError('Escolha um endereço de entrega antes de continuar.');
       return;
     }
 
@@ -145,17 +146,7 @@ class _PaymentPageState extends State<PaymentPage> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  IconButton.filledTonal(
-                    onPressed: () => Navigator.of(context).pop(),
-                    style: IconButton.styleFrom(
-                      backgroundColor: const Color(0XFFF2E9E0),
-                    ),
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new_outlined,
-                      size: 20,
-                    ),
-                    color: const Color(0XFF2A1810),
-                  ),
+                  AppBackButton(),
                   const SizedBox(width: 10),
                   Text(
                     'Pagamento',
@@ -172,7 +163,7 @@ class _PaymentPageState extends State<PaymentPage> {
                 const Expanded(
                   child: FeedbackView(
                     icon: Icons.payments_outlined,
-                    title: 'Nenhuma forma de pagamento disponivel',
+                    title: 'Nenhuma forma de pagamento disponível',
                     message:
                         'A loja desativou todas as formas de pagamento no '
                         'momento. Tente novamente mais tarde.',
@@ -292,7 +283,7 @@ class _PaymentPageState extends State<PaymentPage> {
         const SizedBox(height: 4),
         Text(
           'Ao confirmar, geramos o QR Code. Você tem 30 minutos para pagar — '
-          'depois disso o pedido e cancelado automaticamente.',
+          'depois disso o pedido é cancelado automaticamente.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
             fontWeight: FontWeight.w500,

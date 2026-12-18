@@ -53,8 +53,8 @@ class HomePage extends SignalWidget {
                     padding: const EdgeInsets.only(top: 8, bottom: 14),
                     child: Row(
                       children: [
-                        Flexible(child: _addressHeader(context)),
-                        const Spacer(),
+                        Expanded(child: _addressHeader(context)),
+                        const SizedBox(width: 12),
                         CartButton(cart: cart),
                       ],
                     ),
@@ -85,7 +85,7 @@ class HomePage extends SignalWidget {
               SliverToBoxAdapter(
                 child: FeedbackView(
                   icon: Icons.wifi_off,
-                  title: 'Nao foi possivel carregar o cardapio',
+                  title: 'Não foi possível carregar o cardápio',
                   message: error,
                   actionLabel: 'Tentar de novo',
                   onAction: catalog.load,
@@ -95,8 +95,8 @@ class HomePage extends SignalWidget {
               const SliverToBoxAdapter(
                 child: FeedbackView(
                   icon: Icons.restaurant_menu,
-                  title: 'Cardapio vazio',
-                  message: 'A loja ainda nao publicou itens disponiveis.',
+                  title: 'Cardápio vazio',
+                  message: 'A loja ainda não publicou itens disponíveis.',
                 ),
               )
             else ...[
@@ -135,7 +135,7 @@ class HomePage extends SignalWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: const [
                     SizedBox(height: 18),
-                    SectionTitle('Cardapio completo'),
+                    SectionTitle('Cardápio completo'),
                     SizedBox(height: 10),
                   ],
                 ),
@@ -171,8 +171,8 @@ class HomePage extends SignalWidget {
     final selected = addresses.selected.value;
 
     final label = !isLoggedIn
-        ? 'Entrar para escolher'
-        : selected?.summary ?? 'Cadastrar endereco';
+        ? 'Entre para escolher'
+        : selected?.summary ?? 'Cadastrar endereço';
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

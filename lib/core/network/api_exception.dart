@@ -19,7 +19,7 @@ class ApiException implements Exception {
 
   const ApiException.network()
     : statusCode = 0,
-      message = 'Nao foi possivel conectar. Verifique sua internet.',
+      message = 'Não foi possível conectar. Verifique sua internet.',
       fields = const {},
       code = null;
 

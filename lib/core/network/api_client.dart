@@ -135,13 +135,13 @@ class ApiClient {
   }
 
   String _fallbackMessage(int statusCode, String? code) {
-    if (code == 'NAO_CADASTRADO') return 'CPF nao cadastrado.';
+    if (code == 'NAO_CADASTRADO') return 'CPF não cadastrado.';
     return switch (statusCode) {
       401 => 'Sessao expirada. Entre novamente.',
-      403 => 'Voce nao tem permissao para essa acao.',
-      404 => 'Nao encontrado.',
+      403 => 'Você não tem permissão para essa ação.',
+      404 => 'Não encontrado.',
       >= 500 => 'O servidor falhou. Tente novamente em instantes.',
-      _ => 'Nao foi possivel completar a operacao.',
+      _ => 'Não foi possível completar a operação.',
     };
   }
 

@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
@@ -37,22 +38,15 @@ class CartPage extends SignalWidget {
               const SizedBox(height: 8),
               TopTitle(
                 title: 'Sacola',
-                leading: IconButton.filledTonal(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: IconButton.styleFrom(
-                    backgroundColor: const Color(0XFFF2E9E0),
-                  ),
-                  icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
-                  color: const Color(0XFF2A1810),
-                ),
+                leading: AppBackButton(),
               ),
               if (items.isEmpty)
                 Expanded(
                   child: FeedbackView(
                     icon: Icons.shopping_bag_outlined,
-                    title: 'Sua sacola esta vazia',
-                    message: 'Escolha um lanche no cardapio para comecar.',
-                    actionLabel: 'Ver cardapio',
+                    title: 'Sua sacola está vazia',
+                    message: 'Escolha um lanche no cardápio para começar.',
+                    actionLabel: 'Ver cardápio',
                     onAction: () {
                       Navigator.of(context).pop();
                       deps.scaffoldFullDependencies.scaffold.goTo(1);
@@ -218,7 +212,7 @@ class CartPage extends SignalWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Saiu do cardapio: $names. Remova para continuar.',
+              'Saiu do cardápio: $names. Remova para continuar.',
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

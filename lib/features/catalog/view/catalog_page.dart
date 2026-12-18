@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
@@ -39,18 +40,8 @@ class CatalogPage extends SignalWidget {
                   TopTitle(
                     title: 'Cardápio',
                     trailing: CartButton(cart: cart),
-                    leading: IconButton.filledTonal(
-                      onPressed: () =>
-                          deps.scaffoldFullDependencies.scaffold.goTo(0),
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0XFFF2E9E0),
-                      ),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_outlined,
-                        size: 20,
-                      ),
-                      color: const Color(0XFF2A1810),
-                    ),
+                    leading: AppBackButton(onPressed: () =>
+                          deps.scaffoldFullDependencies.scaffold.goTo(0)),
                   ),
                   if (categories.isNotEmpty) ...[
                     const SizedBox(height: 12),
@@ -80,7 +71,7 @@ class CatalogPage extends SignalWidget {
               SliverToBoxAdapter(
                 child: FeedbackView(
                   icon: Icons.wifi_off,
-                  title: 'Nao foi possivel carregar o cardapio',
+                  title: 'Não foi possível carregar o cardápio',
                   message: error,
                   actionLabel: 'Tentar de novo',
                   onAction: catalog.load,
@@ -91,7 +82,7 @@ class CatalogPage extends SignalWidget {
                 child: FeedbackView(
                   icon: Icons.restaurant_menu,
                   title: 'Nada por aqui ainda',
-                  message: 'Essa categoria nao tem itens disponiveis agora.',
+                  message: 'Essa categoria não tem itens disponíveis agora.',
                 ),
               )
             else

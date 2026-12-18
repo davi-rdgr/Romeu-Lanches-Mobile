@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
@@ -57,17 +58,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
                     title: order == null
                         ? 'Pedido'
                         : 'Pedido #${order.number}',
-                    leading: IconButton.filledTonal(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0XFFF2E9E0),
-                      ),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_outlined,
-                        size: 20,
-                      ),
-                      color: const Color(0XFF2A1810),
-                    ),
+                    leading: AppBackButton(),
                   ),
                   const SizedBox(height: 16),
                   if (order == null)
@@ -168,7 +159,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Esse pedido ainda nao foi pago. Ele so entra na cozinha depois que '
+          'Esse pedido ainda não foi pago. Ele só entra na cozinha depois que '
           'o PIX for confirmado.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
@@ -300,7 +291,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
         if (order.note.isNotEmpty) ...[
           const SizedBox(height: 10),
           Text(
-            'Observacao: ${order.note}',
+            'Observação: ${order.note}',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w500,

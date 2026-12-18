@@ -64,7 +64,7 @@ enum AppEnvironment {
       if (env.name == value.trim().toLowerCase()) return env;
     }
     throw StateError(
-      'ENV="$value" invalido. Use --dart-define=ENV=local|hml|prod.',
+      'ENV="$value" inválido. Use --dart-define=ENV=local|hml|prod.',
     );
   }
 

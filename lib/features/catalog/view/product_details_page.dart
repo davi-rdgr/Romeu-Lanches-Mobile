@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/app_text_field.dart';
@@ -109,14 +110,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             surfaceTintColor: Colors.transparent,
             leading: Padding(
               padding: const EdgeInsets.all(8),
-              child: IconButton.filledTonal(
-                onPressed: () => Navigator.of(context).pop(),
-                style: IconButton.styleFrom(
-                  backgroundColor: const Color(0XFFF2E9E0),
-                ),
-                icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 18),
-                color: const Color(0XFF2A1810),
-              ),
+              child: AppBackButton(overImage: true),
             ),
             flexibleSpace: FlexibleSpaceBar(
               background: ProductImage(
@@ -169,7 +163,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   _addOnsSection(),
                   const SizedBox(height: 22),
                   Text(
-                    'Alguma observacao?',
+                    'Alguma observação?',
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
@@ -247,7 +241,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         const SizedBox(width: 8),
         Expanded(
           child: Text(
-            'Esse item esta fora do cardapio agora.',
+            'Esse item está fora do cardápio agora.',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -281,7 +275,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         children: [
           Expanded(
             child: Text(
-              'Nao foi possivel carregar os adicionais.',
+              'Não foi possível carregar os adicionais.',
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

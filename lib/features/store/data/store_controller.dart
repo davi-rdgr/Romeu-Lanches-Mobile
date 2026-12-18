@@ -73,8 +73,8 @@ class StoreController {
     try {
       final loaded = await _repository.fetchName();
       if (loaded != null) name.value = loaded;
-    } on ApiException {
-      // Backend sem a rota ou fora do ar: mantém o nome do build.
+    } catch (_) {
+      // Backend sem a rota, fora do ar ou resposta inesperada: mantém o nome do build.
     }
   }
 

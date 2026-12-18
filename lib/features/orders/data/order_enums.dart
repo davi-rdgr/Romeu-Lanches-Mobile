@@ -21,7 +21,7 @@ enum DeliveryMethod {
 /// sao pagos na entrega ou na retirada.
 enum PaymentMethod {
   pix('PIX', 'Pix'),
-  card('CARTAO', 'Cartao'),
+  card('CARTAO', 'Cartão'),
   cash('DINHEIRO', 'Dinheiro');
 
   const PaymentMethod(this.apiValue, this.label);

@@ -31,7 +31,7 @@ class CardPanel extends StatelessWidget {
             isDelivery
                 ? 'A maquininha vai com o entregador. Não pedimos dados do seu '
                       'cartão aqui.'
-                : 'Voce passa o cartão no balcao ao retirar o pedido. Não '
+                : 'Você passa o cartão no balcão ao retirar o pedido. Não '
                       'pedimos dados do seu cartão aqui.',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,

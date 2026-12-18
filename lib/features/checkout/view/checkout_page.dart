@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/app_text_field.dart';
@@ -81,7 +82,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: const Color(0XFFFFF7F0),
         title: Text(
-          'A loja esta fechada',
+          'A loja está fechada',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
@@ -89,7 +90,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
         ),
         content: Text(
-          'Nao e possivel enviar pedidos agora. Sua sacola fica salva.',
+          'Não é possível enviar pedidos agora. Sua sacola fica salva.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             fontWeight: FontWeight.w500,
@@ -129,17 +130,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   const SizedBox(height: 8),
                   TopTitle(
                     title: 'Finalizar pedido',
-                    leading: IconButton.filledTonal(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0XFFF2E9E0),
-                      ),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_outlined,
-                        size: 20,
-                      ),
-                      color: const Color(0XFF2A1810),
-                    ),
+                    leading: AppBackButton(),
                   ),
                   const SizedBox(height: 16),
                   Expanded(
@@ -207,9 +198,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
           const SizedBox(height: 4),
           if (!isLoggedIn)
-            _cardTitle('Entre para escolher o endereco')
+            _cardTitle('Entre para escolher o endereço')
           else if (address == null)
-            _cardTitle('Nenhum endereco cadastrado')
+            _cardTitle('Nenhum endereço cadastrado')
           else ...[
             _cardTitle(address.summary),
             if (address.details.isNotEmpty)
@@ -262,7 +253,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         const SizedBox(height: 4),
         _cardTitle(deps.storeFullDependencies.store.name.value),
         Text(
-          'Voce retira o pedido na loja — sem taxa de entrega.',
+          'Você retira o pedido na loja — sem taxa de entrega.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
             fontWeight: FontWeight.w500,
@@ -412,7 +403,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
           const SizedBox(height: 6),
           /* Text(
-            'O valor final e calculado pelo servidor ao enviar o pedido.',
+            'O valor final é calculado pelo servidor ao enviar o pedido.',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 11,
               fontWeight: FontWeight.w500,

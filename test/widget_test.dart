@@ -81,7 +81,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2300));
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Inicio'), findsOneWidget);
-    expect(find.text('Cardapio'), findsOneWidget);
+    expect(find.text('Início'), findsOneWidget);
+    expect(find.text('Cardápio'), findsWidgets);
   });
 }

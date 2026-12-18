@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/page_content.dart';
@@ -33,15 +34,8 @@ class AccountPage extends StatelessWidget {
               const SizedBox(height: 8),
               TopTitle(
                 title: 'Conta',
-                leading: IconButton.filledTonal(
-                  onPressed: () =>
-                      deps.scaffoldFullDependencies.scaffold.goTo(0),
-                  style: IconButton.styleFrom(
-                    backgroundColor: const Color(0XFFF2E9E0),
-                  ),
-                  icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
-                  color: const Color(0XFF2A1810),
-                ),
+                leading: AppBackButton(onPressed: () =>
+                      deps.scaffoldFullDependencies.scaffold.goTo(0)),
               ),
               const SizedBox(height: 16),
               if (session == null)
@@ -165,7 +159,7 @@ class AccountPage extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(16),
                         child: Text(
-                          'Horarios nao carregados.',
+                          'Horários não carregados.',
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
@@ -210,12 +204,23 @@ class AccountPage extends StatelessWidget {
                 ),
               const SizedBox(height: 16),
               Center(
-                child: Text(
-                  'Desenvolvido por ${StoreBrand.developer}',
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Desenvolvido por ',
+                    children: [
+                      TextSpan(
+                        text: StoreBrand.developer,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: Color(0XFF7A5F4D),
+                        ),
+                      ),
+                    ],
+                  ),
                   style: GoogleFonts.plusJakartaSans(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: const Color(0XFFB8A293),
+                    color: const Color(0XFF9A7E6A),
                   ),
                 ),
               ),
@@ -232,7 +237,7 @@ class AccountPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Voce não está logado',
+          'Você não está logado',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
@@ -241,7 +246,7 @@ class AccountPage extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Entrar e opcional para ver o cardápio — só precisa na hora de '
+          'Entrar é opcional para ver o cardápio — só precisa na hora de '
           'finalizar o pedido.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
@@ -286,7 +291,7 @@ class AccountPage extends StatelessWidget {
           ),
         ),
         content: Text(
-          'Voce vai precisar do CPF e do telefone para entrar de novo.',
+          'Você vai precisar do CPF e do telefone para entrar de novo.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             fontWeight: FontWeight.w500,

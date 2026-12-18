@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
@@ -41,7 +42,7 @@ class _AddressesPageState extends State<AddressesPage> {
       builder: (dialogContext) => AlertDialog(
         backgroundColor: const Color(0XFFFFF7F0),
         title: Text(
-          'Remover endereco?',
+          'Remover endereço?',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
@@ -105,19 +106,9 @@ class _AddressesPageState extends State<AddressesPage> {
                   const SizedBox(height: 8),
                   TopTitle(
                     title: widget.selecting
-                        ? 'Escolher endereco'
-                        : 'Meus enderecos',
-                    leading: IconButton.filledTonal(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0XFFF2E9E0),
-                      ),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_outlined,
-                        size: 20,
-                      ),
-                      color: const Color(0XFF2A1810),
-                    ),
+                        ? 'Escolher endereço'
+                        : 'Meus endereços',
+                    leading: AppBackButton(),
                   ),
                   const SizedBox(height: 12),
                   if (isLoading && addresses.isEmpty)
@@ -126,7 +117,7 @@ class _AddressesPageState extends State<AddressesPage> {
                     Expanded(
                       child: FeedbackView(
                         icon: Icons.wifi_off,
-                        title: 'Nao foi possivel carregar seus enderecos',
+                        title: 'Não foi possível carregar seus endereços',
                         message: error,
                         actionLabel: 'Tentar de novo',
                         onAction: controller.load,
@@ -136,9 +127,9 @@ class _AddressesPageState extends State<AddressesPage> {
                     Expanded(
                       child: FeedbackView(
                         icon: Icons.location_off_outlined,
-                        title: 'Nenhum endereco salvo',
-                        message: 'Cadastre um endereco para pedir entrega.',
-                        actionLabel: 'Cadastrar endereco',
+                        title: 'Nenhum endereço salvo',
+                        message: 'Cadastre um endereço para pedir entrega.',
+                        actionLabel: 'Cadastrar endereço',
                         onAction: () => openAddressForm(context),
                       ),
                     )
@@ -179,7 +170,7 @@ class _AddressesPageState extends State<AddressesPage> {
           ),
           icon: const Icon(Icons.add, size: 18, color: Color(0xFFE23725)),
           label: Text(
-            'Novo endereco',
+            'Novo endereço',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 14,
               fontWeight: FontWeight.w700,

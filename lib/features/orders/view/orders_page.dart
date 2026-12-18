@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -49,15 +50,8 @@ class _OrdersPageState extends State<OrdersPage> {
               const SizedBox(height: 8),
               TopTitle(
                 title: 'Meus pedidos',
-                leading: IconButton.filledTonal(
-                  onPressed: () =>
-                      deps.scaffoldFullDependencies.scaffold.goTo(0),
-                  style: IconButton.styleFrom(
-                    backgroundColor: const Color(0XFFF2E9E0),
-                  ),
-                  icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
-                  color: const Color(0XFF2A1810),
-                ),
+                leading: AppBackButton(onPressed: () =>
+                      deps.scaffoldFullDependencies.scaffold.goTo(0)),
               ),
               if (!isLoggedIn)
                 Expanded(
@@ -65,8 +59,8 @@ class _OrdersPageState extends State<OrdersPage> {
                     icon: Icons.receipt_long_outlined,
                     title: 'Entre para ver seus pedidos',
                     message:
-                        'Seu historico fica ligado ao seu CPF. Ver o cardapio '
-                        'nao precisa de login.',
+                        'Seu histórico fica ligado ao seu CPF. Ver o cardápio '
+                        'não precisa de login.',
                     actionLabel: 'Entrar',
                     onAction: () async {
                       final loggedIn = await openLogin(context);
@@ -80,7 +74,7 @@ class _OrdersPageState extends State<OrdersPage> {
                 Expanded(
                   child: FeedbackView(
                     icon: Icons.wifi_off,
-                    title: 'Nao foi possivel carregar seus pedidos',
+                    title: 'Não foi possível carregar seus pedidos',
                     message: error,
                     actionLabel: 'Tentar de novo',
                     onAction: orders.load,

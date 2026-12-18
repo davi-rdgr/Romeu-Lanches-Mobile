@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/app_text_field.dart';
@@ -51,7 +52,7 @@ class _LoginPageState extends State<LoginPage> {
     final phone = _phoneController.text;
 
     setState(() {
-      _cpfError = isValidCpf(cpf) ? null : 'CPF invalido';
+      _cpfError = isValidCpf(cpf) ? null : 'CPF inválido';
       _phoneError = isValidPhone(phone) ? null : 'Telefone incompleto';
       _formError = null;
     });
@@ -93,7 +94,7 @@ class _LoginPageState extends State<LoginPage> {
         _isSubmitting = false;
         // 401 aqui significa telefone que nao confere com o CPF.
         _formError = error.isUnauthorized
-            ? 'O telefone nao confere com esse CPF.'
+            ? 'O telefone não confere com esse CPF.'
             : error.displayMessage;
       });
     }
@@ -108,14 +109,7 @@ class _LoginPageState extends State<LoginPage> {
           child: ListView(
             children: [
               const SizedBox(height: 8),
-              IconButton.filledTonal(
-                onPressed: () => Navigator.of(context).pop(false),
-                style: IconButton.styleFrom(
-                  backgroundColor: const Color(0XFFF2E9E0),
-                ),
-                icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
-                color: const Color(0XFF2A1810),
-              ),
+              AppBackButton(onPressed: () => Navigator.of(context).pop(false)),
               const SizedBox(height: 24),
               Text(
                 'Entrar',
@@ -197,7 +191,7 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 14),
               Text(
                 'Primeira vez? Se o CPF ainda não estiver cadastrado, a gente '
-                'abre o cadastro para voce.',
+                'abre o cadastro para você.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,

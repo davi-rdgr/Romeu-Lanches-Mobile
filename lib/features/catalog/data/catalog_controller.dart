@@ -72,7 +72,8 @@ class CatalogController {
   Future<void> _loadPromotions() async {
     try {
       promotions.value = await _repository.fetchPromotions();
-    } on ApiException {
+    } catch (_) {
+      // Sem a rota (backend antigo), fora do ar ou resposta inesperada: sem carrossel.
       promotions.value = const [];
     }
   }
