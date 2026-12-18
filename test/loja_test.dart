@@ -62,6 +62,31 @@ void main() {
     expect(store.isOpen.value, isTrue);
   });
 
+  test('logo cadastrado no painel vem junto com o nome', () async {
+    final store = StoreController(
+      StoreRepository(
+        api(
+          identidade: jsonEncode({
+            'nome': 'Romeu',
+            'logoUrl': 'https://x/lojas/a/logo/b/800.jpg',
+          }),
+        ),
+      ),
+    );
+    await store.load();
+    await Future<void>.delayed(Duration.zero);
+    expect(store.logoUrl.value, 'https://x/lojas/a/logo/b/800.jpg');
+
+    final semLogo = StoreController(
+      StoreRepository(
+        api(identidade: jsonEncode({'nome': 'Romeu', 'logoUrl': null})),
+      ),
+    );
+    await semLogo.load();
+    await Future<void>.delayed(Duration.zero);
+    expect(semLogo.logoUrl.value, isNull);
+  });
+
   test(
     'backend sem a rota de identidade: fica o nome do build e o resto carrega',
     () async {

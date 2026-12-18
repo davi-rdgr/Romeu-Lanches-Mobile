@@ -19,6 +19,18 @@ class StoreCard extends SignalWidget {
     final info = store.info.value;
     final today = store.todayHours.value;
     final name = store.name.value;
+    final logo = store.logoUrl.value;
+    final initial = Center(
+      child: Text(
+        name.isEmpty ? '?' : name[0].toUpperCase(),
+        style: GoogleFonts.bricolageGrotesque(
+          color: Colors.white,
+          fontSize: 22,
+          fontWeight: FontWeight.w900,
+          fontStyle: FontStyle.italic,
+        ),
+      ),
+    );
 
     return Surface(
       child: Row(
@@ -26,6 +38,7 @@ class StoreCard extends SignalWidget {
           Container(
             width: 54,
             height: 54,
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               gradient: const LinearGradient(
@@ -34,17 +47,19 @@ class StoreCard extends SignalWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: Center(
-              child: Text(
-                name.isEmpty ? '?' : name[0].toUpperCase(),
-                style: GoogleFonts.bricolageGrotesque(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            ),
+            // Logo enviado no painel (miniatura de 300 px); sem logo, ou se a
+            // imagem não carregar, fica a inicial do nome.
+            child: logo == null
+                ? initial
+                : Image.network(
+                    logo.endsWith('/800.jpg')
+                        ? logo.replaceFirst(RegExp(r'/800\.jpg$'), '/300.jpg')
+                        : logo,
+                    fit: BoxFit.cover,
+                    width: 54,
+                    height: 54,
+                    errorBuilder: (_, _, _) => initial,
+                  ),
           ),
           const SizedBox(width: 12),
           Expanded(

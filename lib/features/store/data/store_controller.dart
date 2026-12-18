@@ -14,6 +14,9 @@ class StoreController {
   /// Nome da loja: o do build até o backend responder, depois o cadastrado.
   final name = signal(StoreBrand.name);
 
+  /// Logo enviado pelo admin no painel; `null` = mostra a inicial do nome.
+  final logoUrl = signal<String?>(null);
+
   final isOpen = signal(false);
   final info = signal<StoreInfo?>(null);
   final hours = signal<List<BusinessHours>>([]);
@@ -52,7 +55,7 @@ class StoreController {
     isLoading.value = true;
     errorMessage.value = null;
     // O nome vem à parte: se falhar, fica o do build e o resto carrega igual.
-    _loadName();
+    _loadIdentity();
     try {
       final results = await Future.wait([
         _repository.fetchIsOpen(),
@@ -69,10 +72,11 @@ class StoreController {
     }
   }
 
-  Future<void> _loadName() async {
+  Future<void> _loadIdentity() async {
     try {
-      final loaded = await _repository.fetchName();
-      if (loaded != null) name.value = loaded;
+      final loaded = await _repository.fetchIdentity();
+      if (loaded.name != null) name.value = loaded.name!;
+      logoUrl.value = loaded.logoUrl;
     } catch (_) {
       // Backend sem a rota, fora do ar ou resposta inesperada: mantém o nome do build.
     }
@@ -93,6 +97,7 @@ class StoreController {
 
   void dispose() {
     name.dispose();
+    logoUrl.dispose();
     isOpen.dispose();
     info.dispose();
     hours.dispose();
