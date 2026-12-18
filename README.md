@@ -23,6 +23,7 @@ flutter run --dart-define=ENV=local
 
 # Local — celular físico (máquina e celular na MESMA rede Wi-Fi)
 flutter run --dart-define=ENV=local --dart-define=LOCAL_API_URL=http://192.168.8.4:8080
+flutter run --dart-define=ENV=local --dart-define=LOCAL_API_URL=http://192.168.8.2:8080
 
 # Homologação
 flutter run --dart-define=ENV=hml

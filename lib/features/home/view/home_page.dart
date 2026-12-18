@@ -42,7 +42,7 @@ class HomePage extends SignalWidget {
             deps.storeFullDependencies.store.load(),
           ]);
         },
-        color: const Color(0xFFE23725),
+        color: const Color(0xFFE5361A),
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
@@ -126,19 +126,25 @@ class HomePage extends SignalWidget {
               ),
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: 170,
+                  height: 236,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
+                    clipBehavior: Clip.none,
+                    // Respiro para a sombra dos cards.
+                    padding: const EdgeInsets.only(bottom: 10, top: 2),
                     itemCount: highlighted.length,
                     separatorBuilder: (_, _) => const SizedBox(width: 12),
                     itemBuilder: (context, index) {
                       final item = highlighted[index];
                       return ProductCard(
                         item: item,
+                        rank: catalog.highlightIsRanking.value
+                            ? index + 1
+                            : null,
                         onTap: () => openProductDetails(context, item),
                         onAdd: () {
                           cart.addProduct(item.id);
-                          showAddedToast(context);
+                          showAddedToast(context, itemName: item.name);
                         },
                       );
                     },
@@ -157,7 +163,7 @@ class HomePage extends SignalWidget {
               ),
               SliverList.separated(
                 itemCount: allItems.length,
-                separatorBuilder: (_, _) => const Divider(height: 24),
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final item = allItems[index];
                   return MenuRow(
@@ -165,7 +171,7 @@ class HomePage extends SignalWidget {
                     onTap: () => openProductDetails(context, item),
                     onAdd: () {
                       cart.addProduct(item.id);
-                      showAddedToast(context);
+                      showAddedToast(context, itemName: item.name);
                     },
                   );
                 },
@@ -204,7 +210,7 @@ class HomePage extends SignalWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF9A7E6A),
+              color: const Color(0xFF8C6E5C),
             ),
           ),
           Row(
@@ -217,7 +223,7 @@ class HomePage extends SignalWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0XFF2A1810),
+                    color: const Color(0xFF371B10),
                   ),
                 ),
               ),
@@ -249,7 +255,7 @@ class HomePage extends SignalWidget {
     return [
       SliverList.separated(
         itemCount: results.length,
-        separatorBuilder: (_, _) => const Divider(height: 24),
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final item = results[index];
           return MenuRow(
@@ -257,7 +263,7 @@ class HomePage extends SignalWidget {
             onTap: () => openProductDetails(context, item),
             onAdd: () {
               cart.addProduct(item.id);
-              showAddedToast(context);
+              showAddedToast(context, itemName: item.name);
             },
           );
         },

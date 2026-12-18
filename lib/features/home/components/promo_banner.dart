@@ -43,7 +43,7 @@ class PromoBanner extends SignalWidget {
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0XFFE23725), Color(0XFFF97316)],
+            colors: [Color(0xFFE5361A), Color(0xFFFF6B00)],
           ),
           borderRadius: BorderRadius.circular(20),
         ),
@@ -72,7 +72,7 @@ class PromoBanner extends SignalWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0XFFFFE3D6),
+                        color: const Color(0xFFFFE2CC),
                       ),
                     ),
                   Text(
@@ -99,14 +99,14 @@ class PromoBanner extends SignalWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0XFFE23725),
+                            color: const Color(0xFFE5361A),
                           ),
                         ),
                         const SizedBox(width: 4),
                         const Icon(
                           Icons.arrow_forward_rounded,
                           size: 16,
-                          color: Color(0XFFE23725),
+                          color: Color(0xFFE5361A),
                         ),
                       ],
                     ),
@@ -217,8 +217,8 @@ class _PromoCarouselState extends State<PromoCarousel> {
                   height: 6,
                   decoration: BoxDecoration(
                     color: i == _index
-                        ? const Color(0XFFE23725)
-                        : const Color(0XFFE8D5C7),
+                        ? const Color(0xFFE5361A)
+                        : const Color(0xFFEBD9C6),
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
@@ -249,7 +249,7 @@ class _PromoSlide extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0XFFE23725), Color(0XFFF97316)],
+            colors: [Color(0xFFE5361A), Color(0xFFFF6B00)],
           ),
           borderRadius: BorderRadius.circular(20),
         ),
@@ -301,7 +301,7 @@ class _PromoSlide extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0XFFFFE3D6),
+                      color: const Color(0xFFFFE2CC),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -322,9 +322,9 @@ class _PromoSlide extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0XFFFFE3D6),
+                          color: const Color(0xFFFFE2CC),
                           decoration: TextDecoration.lineThrough,
-                          decorationColor: const Color(0XFFFFE3D6),
+                          decorationColor: const Color(0xFFFFE2CC),
                         ),
                       ),
                     ],

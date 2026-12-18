@@ -13,7 +13,7 @@ class SectionTitle extends StatelessWidget {
       style: GoogleFonts.bricolageGrotesque(
         fontSize: 18,
         fontWeight: FontWeight.w800,
-        color: Color(0XFF2A1810),
+        color: Color(0xFF371B10),
       ),
     );
   }

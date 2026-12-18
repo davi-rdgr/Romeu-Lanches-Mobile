@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/whatsapp_button.dart';
 import 'package:romeu_lanches_mobile/core/support/whatsapp.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
@@ -48,7 +49,7 @@ class AccountPage extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 24,
-                        backgroundColor: const Color(0xFFFF5722),
+                        backgroundColor: const Color(0xFFFF6B00),
                         child: Text(
                           session.name.isEmpty
                               ? '?'
@@ -69,7 +70,7 @@ class AccountPage extends StatelessWidget {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0XFF2A1810),
+                                color: const Color(0xFF371B10),
                               ),
                             ),
                             // Nao ha endpoint de perfil: o que sabemos e o que
@@ -79,7 +80,7 @@ class AccountPage extends StatelessWidget {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
-                                color: const Color(0XFF9A7E6A),
+                                color: const Color(0xFF8C6E5C),
                               ),
                             ),
                             Text(
@@ -87,7 +88,7 @@ class AccountPage extends StatelessWidget {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
-                                color: const Color(0XFF9A7E6A),
+                                color: const Color(0xFF8C6E5C),
                               ),
                             ),
                           ],
@@ -104,17 +105,17 @@ class AccountPage extends StatelessWidget {
                     value: deps.notifications.acceptsPromos.value,
                     onChanged: deps.notifications.setAcceptsPromos,
                     activeThumbColor: Colors.white,
-                    activeTrackColor: const Color(0xFFE23725),
+                    activeTrackColor: const Color(0xFFE5361A),
                     secondary: const Icon(
                       Icons.local_offer_outlined,
-                      color: Color(0xFFE23725),
+                      color: Color(0xFFE5361A),
                     ),
                     title: Text(
                       'Receber promoções',
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0XFF2A1810),
+                        color: const Color(0xFF371B10),
                       ),
                     ),
                     subtitle: Text(
@@ -124,7 +125,7 @@ class AccountPage extends StatelessWidget {
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0XFF9A7E6A),
+                        color: const Color(0xFF8C6E5C),
                       ),
                     ),
                   ),
@@ -142,7 +143,7 @@ class AccountPage extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0XFF2A1810),
+                          color: const Color(0xFF371B10),
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -152,7 +153,7 @@ class AccountPage extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: const Color(0XFF9A7E6A),
+                          color: const Color(0xFF8C6E5C),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -172,14 +173,14 @@ class AccountPage extends StatelessWidget {
                     ListTile(
                       leading: const Icon(
                         Icons.schedule,
-                        color: Color(0xFFE23725),
+                        color: Color(0xFFE5361A),
                       ),
                       title: Text(
                         'Horário de funcionamento',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0XFF2A1810),
+                          color: const Color(0xFF371B10),
                         ),
                       ),
                       subtitle: Text(
@@ -188,7 +189,7 @@ class AccountPage extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: const Color(0XFF9A7E6A),
+                          color: const Color(0xFF8C6E5C),
                         ),
                       ),
                     ),
@@ -201,7 +202,7 @@ class AccountPage extends StatelessWidget {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color: const Color(0XFF9A7E6A),
+                            color: const Color(0xFF8C6E5C),
                           ),
                         ),
                       )
@@ -236,7 +237,7 @@ class AccountPage extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0XFFC0392B),
+                      color: const Color(0xFFB3171C),
                     ),
                   ),
                 ),
@@ -258,7 +259,7 @@ class AccountPage extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: const Color(0XFF9A7E6A),
+                    color: const Color(0xFF8C6E5C),
                   ),
                 ),
               ),
@@ -279,7 +280,7 @@ class AccountPage extends StatelessWidget {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
+            color: const Color(0xFF371B10),
           ),
         ),
         const SizedBox(height: 4),
@@ -289,15 +290,17 @@ class AccountPage extends StatelessWidget {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: const Color(0XFF9A7E6A),
+            color: const Color(0xFF8C6E5C),
           ),
         ),
         const SizedBox(height: 14),
         FilledButton(
+          clipBehavior: Clip.antiAlias,
           onPressed: () => openLogin(context),
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(46),
-            backgroundColor: const Color(0xFFE23725),
+            backgroundColor: Colors.transparent,
+            backgroundBuilder: Brand.buttonBackground,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(13),
             ),
@@ -319,13 +322,13 @@ class AccountPage extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: const Color(0XFFFFF7F0),
+        backgroundColor: const Color(0xFFFCF4E7),
         title: Text(
           'Sair da conta?',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
+            color: const Color(0xFF371B10),
           ),
         ),
         content: Text(
@@ -333,7 +336,7 @@ class AccountPage extends StatelessWidget {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: const Color(0XFF8A7363),
+            color: const Color(0xFF7E6352),
           ),
         ),
         actions: [
@@ -345,7 +348,7 @@ class AccountPage extends StatelessWidget {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: const Text(
               'Sair',
-              style: TextStyle(color: Color(0xFFE23725)),
+              style: TextStyle(color: Color(0xFFE5361A)),
             ),
           ),
         ],

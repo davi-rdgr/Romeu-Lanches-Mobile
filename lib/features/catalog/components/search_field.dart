@@ -56,7 +56,7 @@ class _SearchFieldState extends State<SearchField> {
                       icon: const Icon(Icons.close, color: Color(0XFFA78D79)),
                     )
                   : null,
-              fillColor: const Color(0xFFF2E9E0),
+              fillColor: const Color(0xFFF6E8D6),
               filled: true,
               border: const OutlineInputBorder(
                 borderSide: BorderSide.none,

@@ -12,9 +12,9 @@ class ScheduleRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final isClosed = !hours.open;
     final color = isClosed
-        ? const Color(0xFFE23725)
+        ? const Color(0xFFE5361A)
         : isToday
-        ? const Color(0xFF2A1810)
+        ? const Color(0xFF371B10)
         : const Color(0xFF5A4636);
 
     return Container(

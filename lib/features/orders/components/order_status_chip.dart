@@ -18,23 +18,50 @@ class OrderStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground) = switch (status) {
-      OrderStatus.completed => (const Color(0xFFE3F7E9), const Color(0xFF1B9E54)),
-      OrderStatus.cancelled => (const Color(0xFFF0EAE4), const Color(0xFF8A7363)),
+      OrderStatus.completed => (
+        const Color(0xFFE3F7E9),
+        const Color(0xFF1B9E54),
+      ),
+      OrderStatus.cancelled => (
+        const Color(0xFFF0EAE4),
+        const Color(0xFF7E6352),
+      ),
       OrderStatus.awaitingPayment => (
         const Color(0xFFFFF3D6),
         const Color(0xFF8A6D1F),
       ),
-      _ => (const Color(0xFFFFF1E8), const Color(0xFFE23725)),
+      _ => (const Color(0xFFFFF1E8), const Color(0xFFE5361A)),
     };
 
-    return Chip(
-      label: Text(status.labelFor(deliveryMethod)),
-      backgroundColor: background,
-      side: BorderSide.none,
-      labelStyle: GoogleFonts.plusJakartaSans(
-        fontSize: 11,
-        fontWeight: FontWeight.w800,
-        color: foreground,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              color: foreground,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 5),
+          Text(
+            status.labelFor(deliveryMethod),
+            maxLines: 1,
+            softWrap: false,
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              color: foreground,
+            ),
+          ),
+        ],
       ),
     );
   }

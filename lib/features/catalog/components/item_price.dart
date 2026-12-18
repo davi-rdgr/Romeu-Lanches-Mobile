@@ -15,7 +15,7 @@ class ItemPrice extends StatelessWidget {
     required this.item,
     required this.fontSize,
     this.weight = FontWeight.w900,
-    this.color = const Color(0xFFE23725),
+    this.color = const Color(0xFFE5361A),
   });
 
   @override
@@ -39,7 +39,7 @@ class ItemPrice extends StatelessWidget {
           style: GoogleFonts.plusJakartaSans(
             fontSize: fontSize * 0.72,
             fontWeight: FontWeight.w600,
-            color: const Color(0XFF9A7E6A),
+            color: const Color(0xFF8C6E5C),
             decoration: TextDecoration.lineThrough,
           ),
         ),

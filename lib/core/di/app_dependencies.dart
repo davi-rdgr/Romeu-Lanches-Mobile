@@ -91,15 +91,20 @@ class AppDependencies {
     // para entrar de novo e seguir do mesmo ponto.
     effect(() {
       final loggedIn = authFullDependencies.auth.isLoggedIn.value;
-      // Fora do rastreamento do effect: só a sessão deve disparar isto.
-      untracked(() => notifications.onSessionChanged(loggedIn: loggedIn));
-      if (loggedIn) {
-        addressesFullDependencies.addresses.load();
-        ordersFullDependencies.orders.load();
-      } else {
-        addressesFullDependencies.addresses.clear();
-        ordersFullDependencies.orders.clear();
-      }
+      // Tudo fora do rastreamento do effect: só a sessão deve disparar isto.
+      // O `load()` lê o `isLoading` do controller; rastreado, cada carga que
+      // terminava disparava outra, em loop, e a lista vazia ficava no
+      // loading para sempre.
+      untracked(() {
+        notifications.onSessionChanged(loggedIn: loggedIn);
+        if (loggedIn) {
+          addressesFullDependencies.addresses.load();
+          ordersFullDependencies.orders.load();
+        } else {
+          addressesFullDependencies.addresses.clear();
+          ordersFullDependencies.orders.clear();
+        }
+      });
     });
 
     // O canal em tempo real segue a sessao: o topico e
@@ -107,14 +112,16 @@ class AppDependencies {
     // assinar. Sem `clienteId` (token que nao decodificou) fica so o polling.
     effect(() {
       final clienteId = authFullDependencies.auth.clienteId.value;
-      if (clienteId == null) {
-        realtime.disconnect();
-      } else {
-        realtime.connect(
-          clienteId,
-          onEvent: ordersFullDependencies.orders.applyRealtimeEvent,
-        );
-      }
+      untracked(() {
+        if (clienteId == null) {
+          realtime.disconnect();
+        } else {
+          realtime.connect(
+            clienteId,
+            onEvent: ordersFullDependencies.orders.applyRealtimeEvent,
+          );
+        }
+      });
     });
   }
 

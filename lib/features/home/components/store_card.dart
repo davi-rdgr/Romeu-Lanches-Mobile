@@ -38,7 +38,7 @@ class StoreCard extends SignalWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               gradient: const LinearGradient(
-                colors: [Color(0XFFE23725), Color(0XFFF97316)],
+                colors: [Color(0xFFE5361A), Color(0xFFFF6B00)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -67,7 +67,7 @@ class StoreCard extends SignalWidget {
                   style: GoogleFonts.bricolageGrotesque(
                     fontSize: 17,
                     fontWeight: FontWeight.w900,
-                    color: const Color(0XFF2A1810),
+                    color: const Color(0xFF371B10),
                   ),
                 ),
                 Row(
@@ -76,7 +76,7 @@ class StoreCard extends SignalWidget {
                       Icons.circle,
                       color: isOpen
                           ? const Color(0XFF1B9E54)
-                          : const Color(0XFFE23725),
+                          : const Color(0xFFE5361A),
                       size: 10,
                     ),
                     const SizedBox(width: 5),
@@ -87,7 +87,7 @@ class StoreCard extends SignalWidget {
                         fontWeight: FontWeight.w700,
                         color: isOpen
                             ? const Color(0XFF1B9E54)
-                            : const Color(0XFFE23725),
+                            : const Color(0xFFE5361A),
                       ),
                     ),
                     if (info != null) ...[

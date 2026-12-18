@@ -3,7 +3,9 @@ import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
+import 'package:romeu_lanches_mobile/components/card_header.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/price_line.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
 import 'package:romeu_lanches_mobile/components/top_title.dart';
@@ -56,9 +58,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
                 children: [
                   const SizedBox(height: 8),
                   TopTitle(
-                    title: order == null
-                        ? 'Pedido'
-                        : 'Pedido #${order.number}',
+                    title: order == null ? 'Pedido' : 'Pedido #${order.number}',
                     leading: AppBackButton(),
                   ),
                   const SizedBox(height: 16),
@@ -115,44 +115,77 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isCancelled
-              ? const [Color(0xFF8A7363), Color(0xFFB59A86)]
-              : const [Color(0XFFE23725), Color(0XFFF97316)],
+              ? const [Color(0xFF7E6352), Color(0xFFB59A86)]
+              : const [Brand.red, Brand.orange],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
+        boxShadow: isCancelled
+            ? null
+            : const [
+                BoxShadow(
+                  color: Color(0x33E5361A),
+                  blurRadius: 18,
+                  offset: Offset(0, 6),
+                ),
+              ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            isCancelled ? 'Pedido encerrado' : 'Acompanhe seu pedido',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Colors.white.withValues(alpha: 0.85),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isCancelled ? 'Pedido encerrado' : 'Acompanhe seu pedido',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white.withValues(alpha: 0.85),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  order.statusLabel,
+                  style: GoogleFonts.bricolageGrotesque(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                  ),
+                ),
+                if (order.isActive) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Previsão: ${estimatedTime(order.deliveryMethod)}',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white.withValues(alpha: 0.85),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            order.statusLabel,
-            style: GoogleFonts.bricolageGrotesque(
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
+          const SizedBox(width: 12),
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              isCancelled
+                  ? Icons.close_rounded
+                  : order.deliveryMethod == DeliveryMethod.delivery
+                  ? Icons.delivery_dining_rounded
+                  : Icons.storefront_rounded,
               color: Colors.white,
+              size: 28,
             ),
           ),
-          if (order.isActive) ...[
-            const SizedBox(height: 4),
-            Text(
-              'Previsao: ${estimatedTime(order.deliveryMethod)}',
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Colors.white.withValues(alpha: 0.85),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -190,7 +223,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFFE23725),
+                color: const Color(0xFFE5361A),
               ),
             ),
           ),
@@ -225,14 +258,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Itens',
-          style: GoogleFonts.plusJakartaSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
-          ),
-        ),
+        const CardHeader(icon: Icons.receipt_long_outlined, title: 'Itens'),
         const SizedBox(height: 10),
         for (final item in order.items)
           Padding(
@@ -258,7 +284,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
                           style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
-                            color: const Color(0XFF9A7E6A),
+                            color: const Color(0xFF8C6E5C),
                           ),
                         ),
                       if (item.note.isNotEmpty)
@@ -268,7 +294,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
                             fontStyle: FontStyle.italic,
-                            color: const Color(0XFF9A7E6A),
+                            color: const Color(0xFF8C6E5C),
                           ),
                         ),
                     ],
@@ -280,13 +306,13 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0XFF2A1810),
+                    color: const Color(0xFF371B10),
                   ),
                 ),
               ],
             ),
           ),
-        const Divider(height: 20),
+        const Divider(height: 20, color: Color(0xFFF3E4D6)),
         PriceLine(label: 'Subtotal', value: formatMoney(order.subtotal)),
         if (order.deliveryFee > 0)
           PriceLine(
@@ -305,7 +331,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: const Color(0XFF9A7E6A),
+              color: const Color(0xFF8C6E5C),
             ),
           ),
         ],
@@ -320,7 +346,8 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
     },
     style: OutlinedButton.styleFrom(
       minimumSize: const Size.fromHeight(50),
-      side: const BorderSide(color: Color(0xFFE7D8C8)),
+      backgroundColor: Colors.white,
+      side: const BorderSide(color: Color(0xFFF0DDCE)),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
     child: Text(
@@ -328,7 +355,7 @@ class _OrderTrackingPageState extends State<OrderTrackingPage> {
       style: GoogleFonts.plusJakartaSans(
         fontSize: 13,
         fontWeight: FontWeight.w700,
-        color: const Color(0XFF2A1810),
+        color: const Color(0xFF371B10),
       ),
     ),
   );

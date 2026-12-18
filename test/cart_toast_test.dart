@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:romeu_lanches_mobile/features/cart/components/cart_toast.dart';
 
-/// O aviso "Adicionado ao carrinho" fica embaixo e não bloqueia toques.
+/// O aviso "Adicionado à sacola" fica embaixo e não bloqueia toques.
 void main() {
   testWidgets('aparece embaixo e deixa tocar no carrinho do topo', (
     tester,
@@ -38,7 +38,7 @@ void main() {
     await tester.tap(find.text('adicionar'));
     await tester.pump(const Duration(milliseconds: 300));
 
-    final toast = tester.getCenter(find.text('Adicionado ao carrinho'));
+    final toast = tester.getCenter(find.text('Adicionado à sacola'));
     expect(
       toast.dy,
       greaterThan(600),
@@ -49,6 +49,6 @@ void main() {
     expect(carrinhoAberto, isTrue, reason: 'o aviso não tapa o carrinho');
 
     await tester.pumpAndSettle(const Duration(seconds: 3));
-    expect(find.text('Adicionado ao carrinho'), findsNothing);
+    expect(find.text('Adicionado à sacola'), findsNothing);
   });
 }

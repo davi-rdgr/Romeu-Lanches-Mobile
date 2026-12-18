@@ -29,7 +29,7 @@ class CatalogPage extends SignalWidget {
     return PageContent(
       child: RefreshIndicator(
         onRefresh: catalog.load,
-        color: const Color(0xFFE23725),
+        color: const Color(0xFFE5361A),
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
@@ -57,7 +57,7 @@ class CatalogPage extends SignalWidget {
                       style: GoogleFonts.bricolageGrotesque(
                         fontSize: 22,
                         fontWeight: FontWeight.w900,
-                        color: const Color(0XFF2A1810),
+                        color: const Color(0xFF371B10),
                       ),
                     ),
                   ],
@@ -88,7 +88,7 @@ class CatalogPage extends SignalWidget {
             else
               SliverList.separated(
                 itemCount: items.length,
-                separatorBuilder: (_, _) => const Divider(height: 24),
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final item = items[index];
                   return MenuRow(
@@ -96,7 +96,7 @@ class CatalogPage extends SignalWidget {
                     onTap: () => openProductDetails(context, item),
                     onAdd: () {
                       cart.addProduct(item.id);
-                      showAddedToast(context);
+                      showAddedToast(context, itemName: item.name);
                     },
                   );
                 },

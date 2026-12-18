@@ -31,11 +31,11 @@ class AppTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
-      borderSide: const BorderSide(color: Color(0xFFD9CBB8), width: 1),
+      borderSide: const BorderSide(color: Color(0xFFE6D5C1), width: 1),
       borderRadius: BorderRadius.circular(13),
     );
     final errorBorder = OutlineInputBorder(
-      borderSide: const BorderSide(color: Color(0xFFE23725), width: 1),
+      borderSide: const BorderSide(color: Color(0xFFE5361A), width: 1),
       borderRadius: BorderRadius.circular(13),
     );
 
@@ -51,7 +51,7 @@ class AppTextField extends StatelessWidget {
       style: GoogleFonts.plusJakartaSans(
         fontSize: 13,
         fontWeight: FontWeight.w600,
-        color: const Color(0XFF2A1810),
+        color: const Color(0xFF371B10),
       ),
       decoration: InputDecoration(
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -60,12 +60,12 @@ class AppTextField extends StatelessWidget {
         hintStyle: GoogleFonts.plusJakartaSans(
           fontSize: 13,
           fontWeight: FontWeight.w400,
-          color: const Color(0XFF9A7E6A),
+          color: const Color(0xFF8C6E5C),
         ),
         errorStyle: GoogleFonts.plusJakartaSans(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: const Color(0xFFE23725),
+          color: const Color(0xFFE5361A),
         ),
         fillColor: const Color(0xFFFFFFFF),
         filled: true,

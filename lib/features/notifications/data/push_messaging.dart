@@ -145,7 +145,7 @@ class FirebasePushMessaging implements PushMessaging {
             importance: Importance.low,
             priority: Priority.low,
             icon: 'ic_notification',
-            color: const Color(0xFFE23725),
+            color: const Color(0xFFE5361A),
             tag: tag,
           ),
         ),

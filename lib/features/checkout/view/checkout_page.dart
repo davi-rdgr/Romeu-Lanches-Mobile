@@ -1,7 +1,9 @@
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_mobile/components/app_text_field.dart';
+import 'package:romeu_lanches_mobile/components/card_header.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/components/price_line.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
@@ -80,13 +82,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: const Color(0XFFFFF7F0),
+        backgroundColor: const Color(0xFFFCF4E7),
         title: Text(
           'A loja está fechada',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
+            color: const Color(0xFF371B10),
           ),
         ),
         content: Text(
@@ -94,7 +96,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: const Color(0XFF8A7363),
+            color: const Color(0xFF7E6352),
           ),
         ),
         actions: [
@@ -128,10 +130,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 8),
-                  TopTitle(
-                    title: 'Finalizar pedido',
-                    leading: AppBackButton(),
-                  ),
+                  TopTitle(title: 'Finalizar pedido', leading: AppBackButton()),
                   const SizedBox(height: 16),
                   Expanded(
                     child: ListView(
@@ -162,10 +161,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: FilledButton(
+          clipBehavior: Clip.antiAlias,
           onPressed: _goToPayment,
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(54),
-            backgroundColor: const Color(0xFFE23725),
+            backgroundColor: Colors.transparent,
+            backgroundBuilder: Brand.buttonBackground,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15),
             ),
@@ -185,52 +186,63 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   Widget _addressCard({required bool isLoggedIn, required Address? address}) {
     return Surface(
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'ENTREGAR EM',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF9A7E6A),
-            ),
-          ),
-          const SizedBox(height: 4),
-          if (!isLoggedIn)
-            _cardTitle('Entre para escolher o endereço')
-          else if (address == null)
-            _cardTitle('Nenhum endereço cadastrado')
-          else ...[
-            _cardTitle(address.summary),
-            if (address.details.isNotEmpty)
-              Text(
-                address.details,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: const Color(0XFF9A7E6A),
+          const TintIcon(Icons.location_on_outlined),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'ENTREGAR EM',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF8C6E5C),
+                  ),
                 ),
-              ),
-          ],
-          const SizedBox(height: 6),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () async {
-                final loggedIn = await ensureLoggedIn(context);
-                if (!mounted || !loggedIn) return;
-                await openAddresses(context, selecting: true);
-              },
-              style: TextButton.styleFrom(padding: EdgeInsets.zero),
-              child: Text(
-                address == null ? 'Cadastrar endereço' : 'Trocar endereço',
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFFE23725),
+                const SizedBox(height: 4),
+                if (!isLoggedIn)
+                  _cardTitle('Entre para escolher o endereço')
+                else if (address == null)
+                  _cardTitle('Nenhum endereço cadastrado')
+                else ...[
+                  _cardTitle(address.summary),
+                  if (address.details.isNotEmpty)
+                    Text(
+                      address.details,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFF8C6E5C),
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: () async {
+                      final loggedIn = await ensureLoggedIn(context);
+                      if (!mounted || !loggedIn) return;
+                      await openAddresses(context, selecting: true);
+                    },
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    child: Text(
+                      address == null
+                          ? 'Cadastrar endereço'
+                          : 'Trocar endereço',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFFE5361A),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ],
@@ -239,25 +251,34 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Widget _pickupCard() => Surface(
-    child: Column(
+    child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'RETIRAR NO BALCÃO',
-          style: GoogleFonts.plusJakartaSans(
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            color: const Color(0xFF9A7E6A),
-          ),
-        ),
-        const SizedBox(height: 4),
-        _cardTitle(deps.storeFullDependencies.store.name.value),
-        Text(
-          'Você retira o pedido na loja — sem taxa de entrega.',
-          style: GoogleFonts.plusJakartaSans(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: const Color(0XFF9A7E6A),
+        const TintIcon(Icons.storefront_outlined),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'RETIRAR NO BALCÃO',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF8C6E5C),
+                ),
+              ),
+              const SizedBox(height: 4),
+              _cardTitle(deps.storeFullDependencies.store.name.value),
+              Text(
+                'Você retira o pedido na loja — sem taxa de entrega.',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF8C6E5C),
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -268,38 +289,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE3F7E9),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.access_time,
-                color: Color(0xFF1B9E54),
-                size: 16,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              'Tempo estimado',
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: const Color(0XFF2A1810),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
+        const CardHeader(icon: Icons.schedule_rounded, title: 'Tempo estimado'),
+        const SizedBox(height: 6),
         Text(
           label,
           style: GoogleFonts.bricolageGrotesque(
-            fontSize: 20,
+            fontSize: 22,
             fontWeight: FontWeight.w900,
-            color: const Color(0XFF2A1810),
+            color: const Color(0xFF371B10),
           ),
         ),
       ],
@@ -310,15 +307,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Observação do pedido',
-          style: GoogleFonts.plusJakartaSans(
-            fontSize: 15,
-            fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
-          ),
+        const CardHeader(
+          icon: Icons.edit_note_rounded,
+          title: 'Observação do pedido',
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         AppTextField(
           controller: _noteController,
           hintText: 'Ex: interfone quebrado, ligar ao chegar',
@@ -339,14 +332,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Resumo',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: const Color(0XFF2A1810),
-            ),
-          ),
+          const CardHeader(icon: Icons.receipt_long_outlined, title: 'Resumo'),
           const SizedBox(height: 10),
           for (final item in items)
             Padding(
@@ -372,7 +358,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
-                              color: const Color(0XFF9A7E6A),
+                              color: const Color(0xFF8C6E5C),
                             ),
                           ),
                       ],
@@ -383,19 +369,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0XFF2A1810),
+                      color: const Color(0xFF371B10),
                     ),
                   ),
                 ],
               ),
             ),
-          const Divider(height: 20),
+          const Divider(height: 20, color: Color(0xFFF3E4D6)),
           PriceLine(label: 'Subtotal', value: formatMoney(cart.subtotal.value)),
           PriceLine(
             label: isDelivery ? 'Entrega' : 'Retirada',
             value: isDelivery ? formatMoney(cart.deliveryFee.value) : 'Grátis',
           ),
-          const Divider(height: 20),
+          const Divider(height: 20, color: Color(0xFFF3E4D6)),
           PriceLine(
             label: 'Total',
             value: formatMoney(cart.total.value),
@@ -407,7 +393,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: const Color(0XFF9A7E6A),
+              color: const Color(0xFF8C6E5C),
             ),
           ), */
         ],
@@ -420,7 +406,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     style: GoogleFonts.plusJakartaSans(
       fontSize: 15,
       fontWeight: FontWeight.w800,
-      color: const Color(0XFF2A1810),
+      color: const Color(0xFF371B10),
     ),
   );
 }

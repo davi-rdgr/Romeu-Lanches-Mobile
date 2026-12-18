@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,6 +12,7 @@ import 'package:romeu_lanches_mobile/features/cart/components/delivery_option.da
 import 'package:romeu_lanches_mobile/features/cart/components/quantity_button.dart';
 import 'package:romeu_lanches_mobile/features/cart/data/cart_controller.dart';
 import 'package:romeu_lanches_mobile/features/cart/data/cart_item.dart';
+import 'package:romeu_lanches_mobile/features/catalog/components/product_image.dart';
 import 'package:romeu_lanches_mobile/features/checkout/view/checkout_page.dart';
 import 'package:romeu_lanches_mobile/features/orders/data/order_enums.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -36,10 +38,7 @@ class CartPage extends SignalWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 8),
-              TopTitle(
-                title: 'Sacola',
-                leading: AppBackButton(),
-              ),
+              TopTitle(title: 'Sacola', leading: AppBackButton()),
               if (items.isEmpty)
                 Expanded(
                   child: FeedbackView(
@@ -68,8 +67,16 @@ class CartPage extends SignalWidget {
                           color: Colors.transparent,
                           child: Column(
                             children: [
-                              for (final item in items)
+                              for (final (i, item) in items.indexed) ...[
+                                if (i > 0)
+                                  const Divider(
+                                    height: 1,
+                                    indent: 16,
+                                    endIndent: 16,
+                                    color: Color(0xFFF3E4D6),
+                                  ),
                                 _CartLine(item: item, cart: cart),
+                              ],
                             ],
                           ),
                         ),
@@ -79,6 +86,7 @@ class CartPage extends SignalWidget {
                         child: Column(
                           children: [
                             DeliveryOption(
+                              icon: Icons.delivery_dining_outlined,
                               selected: isDelivery,
                               onTap: () => cart.selectDeliveryMethod(
                                 DeliveryMethod.delivery,
@@ -88,7 +96,7 @@ class CartPage extends SignalWidget {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0XFF2A1810),
+                                  color: const Color(0xFF371B10),
                                 ),
                               ),
                               subtitle: Text(
@@ -98,7 +106,7 @@ class CartPage extends SignalWidget {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
-                                  color: const Color(0XFF9A7E6A),
+                                  color: const Color(0xFF8C6E5C),
                                 ),
                               ),
                               trailing: Text(
@@ -106,20 +114,23 @@ class CartPage extends SignalWidget {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0XFF2A1810),
+                                  color: const Color(0xFF371B10),
                                 ),
                               ),
                             ),
+                            const SizedBox(height: 8),
                             DeliveryOption(
+                              icon: Icons.storefront_outlined,
                               selected: !isDelivery,
-                              onTap: () =>
-                                  cart.selectDeliveryMethod(DeliveryMethod.pickup),
+                              onTap: () => cart.selectDeliveryMethod(
+                                DeliveryMethod.pickup,
+                              ),
                               title: Text(
                                 'Retirar no balcão',
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0XFF2A1810),
+                                  color: const Color(0xFF371B10),
                                 ),
                               ),
                               subtitle: Text(
@@ -127,7 +138,7 @@ class CartPage extends SignalWidget {
                                 style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
-                                  color: const Color(0XFF9A7E6A),
+                                  color: const Color(0xFF8C6E5C),
                                 ),
                               ),
                               trailing: Text(
@@ -142,22 +153,30 @@ class CartPage extends SignalWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      PriceLine(
-                        label: 'Subtotal',
-                        value: formatMoney(cart.subtotal.value),
-                      ),
-                      PriceLine(
-                        label: isDelivery ? 'Taxa de entrega' : 'Retirada',
-                        value: isDelivery
-                            ? formatMoney(cart.deliveryFee.value)
-                            : 'Gratis',
-                      ),
-                      const Divider(height: 24),
-                      PriceLine(
-                        label: 'Total',
-                        value: formatMoney(cart.total.value),
-                        strong: true,
+                      const SizedBox(height: 14),
+                      Surface(
+                        child: Column(
+                          children: [
+                            PriceLine(
+                              label: 'Subtotal',
+                              value: formatMoney(cart.subtotal.value),
+                            ),
+                            PriceLine(
+                              label: isDelivery
+                                  ? 'Taxa de entrega'
+                                  : 'Retirada',
+                              value: isDelivery
+                                  ? formatMoney(cart.deliveryFee.value)
+                                  : 'Grátis',
+                            ),
+                            const Divider(height: 20, color: Color(0xFFF3E4D6)),
+                            PriceLine(
+                              label: 'Total',
+                              value: formatMoney(cart.total.value),
+                              strong: true,
+                            ),
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 16),
                     ],
@@ -172,12 +191,14 @@ class CartPage extends SignalWidget {
           : SafeArea(
               minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: FilledButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const CheckoutPage()),
-                ),
+                clipBehavior: Clip.antiAlias,
+                onPressed: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const CheckoutPage())),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
-                  backgroundColor: const Color(0xFFE23725),
+                  backgroundColor: Colors.transparent,
+                  backgroundBuilder: Brand.buttonBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
@@ -198,17 +219,20 @@ class CartPage extends SignalWidget {
   /// O `POST /app/pedidos` recusa o pedido **inteiro** se um item estiver
   /// indisponivel, entao avisamos antes de o cliente chegar no pagamento.
   Widget _unavailableWarning(List<CartItem> unavailable) {
-    final names = unavailable.map((item) => item.product.name).toSet().join(', ');
+    final names = unavailable
+        .map((item) => item.product.name)
+        .toSet()
+        .join(', ');
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFDEDEB),
+        color: const Color(0xFFFFE6D6),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline, size: 16, color: Color(0xFFE23725)),
+          const Icon(Icons.info_outline, size: 16, color: Color(0xFFE5361A)),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -216,7 +240,7 @@ class CartPage extends SignalWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFFE23725),
+                color: const Color(0xFFE5361A),
               ),
             ),
           ),
@@ -239,6 +263,15 @@ class _CartLine extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(
+            width: 56,
+            height: 56,
+            child: ProductImage(
+              imageUrl: item.product.imageUrl,
+              borderRadius: 12,
+            ),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,7 +281,7 @@ class _CartLine extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0XFF2A1810),
+                    color: const Color(0xFF371B10),
                   ),
                 ),
                 if (item.addOns.isNotEmpty) ...[
@@ -270,7 +303,7 @@ class _CartLine extends StatelessWidget {
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                       fontStyle: FontStyle.italic,
-                      color: const Color(0XFF9A7E6A),
+                      color: const Color(0xFF8C6E5C),
                     ),
                   ),
                 ],
@@ -282,7 +315,7 @@ class _CartLine extends StatelessWidget {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0XFFC0392B),
+                      color: const Color(0xFFB3171C),
                     ),
                   ),
                 ),
@@ -298,13 +331,13 @@ class _CartLine extends StatelessWidget {
                 style: GoogleFonts.bricolageGrotesque(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0XFF2A1810),
+                  color: const Color(0xFF371B10),
                 ),
               ),
               const SizedBox(height: 8),
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0XFFF2E9E0),
+                  color: const Color(0xFFFFF1E6),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -322,7 +355,7 @@ class _CartLine extends StatelessWidget {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0XFF2A1810),
+                          color: const Color(0xFF371B10),
                         ),
                       ),
                     ),

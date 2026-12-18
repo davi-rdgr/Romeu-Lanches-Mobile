@@ -18,7 +18,7 @@ class AccountAction extends StatelessWidget {
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 18, color: const Color(0xFFE23725)),
+              Icon(icon, size: 18, color: const Color(0xFFE5361A)),
               const SizedBox(width: 10),
             ],
             Text(
@@ -26,7 +26,7 @@ class AccountAction extends StatelessWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: const Color(0XFF2A1810),
+                color: const Color(0xFF371B10),
               ),
             ),
             const Spacer(),

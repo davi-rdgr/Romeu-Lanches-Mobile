@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/features/orders/data/order_enums.dart';
 
 class PaymentMethodTabs extends StatelessWidget {
@@ -23,7 +24,7 @@ class PaymentMethodTabs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xFFF2E9E0),
+        color: const Color(0xFFF6E8D6),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -37,10 +38,17 @@ class PaymentMethodTabs extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: selected == method
-                        ? const Color(0xFFE23725)
-                        : Colors.transparent,
+                    gradient: selected == method ? Brand.gradient : null,
                     borderRadius: BorderRadius.circular(11),
+                    boxShadow: selected == method
+                        ? const [
+                            BoxShadow(
+                              color: Color(0x33E5361A),
+                              blurRadius: 10,
+                              offset: Offset(0, 3),
+                            ),
+                          ]
+                        : null,
                   ),
                   child: Text(
                     method.label,

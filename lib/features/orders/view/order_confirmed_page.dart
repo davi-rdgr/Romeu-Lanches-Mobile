@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/components/price_line.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
@@ -20,12 +21,10 @@ class OrderConfirmedPage extends StatelessWidget {
 
     final paymentLabel = switch (order.paymentMethod) {
       PaymentMethod.pix => 'Pix - pago',
-      PaymentMethod.card => isDelivery
-          ? 'Cartão na entrega'
-          : 'Cartão na retirada',
-      PaymentMethod.cash => isDelivery
-          ? 'Dinheiro na entrega'
-          : 'Dinheiro na retirada',
+      PaymentMethod.card =>
+        isDelivery ? 'Cartão na entrega' : 'Cartão na retirada',
+      PaymentMethod.cash =>
+        isDelivery ? 'Dinheiro na entrega' : 'Dinheiro na retirada',
     };
 
     return Scaffold(
@@ -45,18 +44,30 @@ class OrderConfirmedPage extends StatelessWidget {
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(20),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x331B9E54),
+                      blurRadius: 18,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
                     Container(
                       width: 64,
                       height: 64,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.35),
+                          width: 6,
+                          strokeAlign: BorderSide.strokeAlignOutside,
+                        ),
                       ),
                       child: const Icon(
-                        Icons.check,
+                        Icons.check_rounded,
                         color: Color(0xFF1B9E54),
                         size: 34,
                       ),
@@ -91,17 +102,14 @@ class OrderConfirmedPage extends StatelessWidget {
                       label: 'Tempo estimado',
                       value: store.estimatedTimeLabel(order.deliveryMethod),
                     ),
-                    PriceLine(
-                      label: 'Tipo',
-                      value: order.deliveryMethod.label,
-                    ),
+                    PriceLine(label: 'Tipo', value: order.deliveryMethod.label),
                     PriceLine(label: 'Pagamento', value: paymentLabel),
                     if (order.address != null)
                       PriceLine(
                         label: 'Endereço',
                         value: order.address!.summary,
                       ),
-                    const Divider(height: 20),
+                    const Divider(height: 20, color: Color(0xFFF3E4D6)),
                     PriceLine(
                       label: 'Total',
                       value: formatMoney(order.total),
@@ -112,6 +120,7 @@ class OrderConfirmedPage extends StatelessWidget {
               ),
               const Spacer(),
               FilledButton(
+                clipBehavior: Clip.antiAlias,
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => OrderTrackingPage(orderId: order.id),
@@ -119,7 +128,8 @@ class OrderConfirmedPage extends StatelessWidget {
                 ),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
-                  backgroundColor: const Color(0xFFE23725),
+                  backgroundColor: Colors.transparent,
+                  backgroundBuilder: Brand.buttonBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
@@ -144,7 +154,7 @@ class OrderConfirmedPage extends StatelessWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0XFF9A7E6A),
+                    color: const Color(0xFF8C6E5C),
                   ),
                 ),
               ),

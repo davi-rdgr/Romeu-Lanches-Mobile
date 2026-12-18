@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/components/card_header.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
 
@@ -23,7 +24,7 @@ class CardPanel extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 15,
               fontWeight: FontWeight.w800,
-              color: const Color(0XFF2A1810),
+              color: const Color(0xFF371B10),
             ),
           ),
           const SizedBox(height: 4),
@@ -36,40 +37,29 @@ class CardPanel extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: const Color(0XFF9A7E6A),
+              color: const Color(0xFF8C6E5C),
             ),
           ),
           const SizedBox(height: 16),
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF2E9E0),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.credit_card,
-                  color: Color(0xFF5A4636),
-                  size: 16,
-                ),
-              ),
+              const TintIcon(Icons.credit_card, size: 32),
               const SizedBox(width: 10),
               Text(
                 'Total a pagar',
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0XFF2A1810),
+                  color: const Color(0xFF371B10),
                 ),
               ),
               const Spacer(),
               Text(
                 formatMoney(total),
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                  color: const Color(0XFF2A1810),
+                style: GoogleFonts.bricolageGrotesque(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF371B10),
                 ),
               ),
             ],

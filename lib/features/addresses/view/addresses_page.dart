@@ -1,10 +1,11 @@
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/components/card_header.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
-import 'package:romeu_lanches_mobile/components/surface.dart';
 import 'package:romeu_lanches_mobile/components/top_title.dart';
 import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/core/network/api_exception.dart';
 import 'package:romeu_lanches_mobile/features/addresses/data/address.dart';
 import 'package:romeu_lanches_mobile/features/addresses/view/address_form_page.dart';
@@ -40,13 +41,14 @@ class _AddressesPageState extends State<AddressesPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: const Color(0XFFFFF7F0),
+        backgroundColor: const Color(0xFFFCF4E7),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         title: Text(
           'Remover endereço?',
-          style: GoogleFonts.plusJakartaSans(
-            fontSize: 16,
+          style: GoogleFonts.bricolageGrotesque(
+            fontSize: 19,
             fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
+            color: const Color(0xFF371B10),
           ),
         ),
         content: Text(
@@ -54,19 +56,28 @@ class _AddressesPageState extends State<AddressesPage> {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: const Color(0XFF8A7363),
+            color: const Color(0xFF7E6352),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancelar'),
+            child: Text(
+              'Cancelar',
+              style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.w700,
+                color: Brand.muted,
+              ),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text(
+            child: Text(
               'Remover',
-              style: TextStyle(color: Color(0xFFE23725)),
+              style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.w800,
+                color: Brand.accent,
+              ),
             ),
           ),
         ],
@@ -110,7 +121,20 @@ class _AddressesPageState extends State<AddressesPage> {
                         : 'Meus endereços',
                     leading: AppBackButton(),
                   ),
-                  const SizedBox(height: 12),
+                  if (addresses.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      widget.selecting
+                          ? 'Toque no endereço onde quer receber.'
+                          : 'O marcado é o usado nos seus pedidos.',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w500,
+                        color: Brand.muted,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 14),
                   if (isLoading && addresses.isEmpty)
                     const Expanded(child: LoadingView())
                   else if (error != null && addresses.isEmpty)
@@ -137,10 +161,12 @@ class _AddressesPageState extends State<AddressesPage> {
                     Expanded(
                       child: RefreshIndicator(
                         onRefresh: controller.load,
-                        color: const Color(0xFFE23725),
+                        color: Brand.accent,
                         child: ListView.separated(
+                          padding: const EdgeInsets.only(bottom: 16),
                           itemCount: addresses.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 10),
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 10),
                           itemBuilder: (context, index) {
                             final address = addresses[index];
                             return _addressCard(
@@ -159,22 +185,28 @@ class _AddressesPageState extends State<AddressesPage> {
       ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: OutlinedButton.icon(
+        child: FilledButton.icon(
+          clipBehavior: Clip.antiAlias,
           onPressed: () => openAddressForm(context),
-          style: OutlinedButton.styleFrom(
+          style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(52),
-            side: const BorderSide(color: Color(0xFFD9CBB8)),
+            backgroundColor: Colors.transparent,
+            backgroundBuilder: Brand.buttonBackground,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15),
             ),
           ),
-          icon: const Icon(Icons.add, size: 18, color: Color(0xFFE23725)),
+          icon: const Icon(
+            Icons.add_location_alt_outlined,
+            size: 19,
+            color: Colors.white,
+          ),
           label: Text(
             'Novo endereço',
             style: GoogleFonts.plusJakartaSans(
-              fontSize: 14,
+              fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFFE23725),
+              color: Colors.white,
             ),
           ),
         ),
@@ -185,66 +217,165 @@ class _AddressesPageState extends State<AddressesPage> {
   Widget _addressCard(Address address, {required bool isSelected}) {
     final controller = deps.addressesFullDependencies.addresses;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        controller.select(address.id);
-        if (widget.selecting) Navigator.of(context).pop();
-      },
-      child: Surface(
-        child: Row(
-          children: [
-            Icon(
-              isSelected
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_unchecked,
-              size: 20,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () {
+          controller.select(address.id);
+          if (widget.selecting) Navigator.of(context).pop();
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.fromLTRB(14, 14, 4, 14),
+          decoration: BoxDecoration(
+            color: isSelected ? const Color(0xFFFFF1E6) : Colors.white,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
               color: isSelected
-                  ? const Color(0xFFE23725)
-                  : const Color(0xFFB59A86),
+                  ? Brand.orange.withValues(alpha: 0.55)
+                  : const Color(0xFFF3E4D6),
+              width: isSelected ? 1.4 : 1,
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    address.summary,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: const Color(0XFF2A1810),
-                    ),
-                  ),
-                  if (address.details.isNotEmpty) ...[
-                    const SizedBox(height: 2),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x0D5A2A10),
+                blurRadius: 14,
+                offset: Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              isSelected
+                  ? Container(
+                      width: 40,
+                      height: 40,
+                      decoration: const BoxDecoration(
+                        gradient: Brand.gradient,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.location_on_rounded,
+                        size: 20,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const TintIcon(Icons.location_on_outlined),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      address.details,
+                      '${address.street}, ${address.number}',
                       style: GoogleFonts.plusJakartaSans(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0XFF9A7E6A),
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w800,
+                        color: Brand.ink,
                       ),
                     ),
+                    if (address.district.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        address.district,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF5A4636),
+                        ),
+                      ),
+                    ],
+                    if (address.details.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        address.details,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Brand.muted,
+                        ),
+                      ),
+                    ],
+                    if (isSelected) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Brand.tint,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          'ENTREGAR AQUI',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                            color: Brand.accent,
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            IconButton(
-              onPressed: () => openAddressForm(context, address: address),
-              icon: const Icon(Icons.edit_outlined, size: 18),
-              color: const Color(0xFF9A7E6A),
-              visualDensity: VisualDensity.compact,
-            ),
-            IconButton(
-              onPressed: () => _confirmRemove(address),
-              icon: const Icon(Icons.delete_outline, size: 18),
-              color: const Color(0xFF9A7E6A),
-              visualDensity: VisualDensity.compact,
-            ),
-          ],
+              _menu(address),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// Editar e remover num menu só, para o texto do endereço ter a largura
+  /// toda do card.
+  Widget _menu(Address address) => PopupMenuButton<String>(
+    tooltip: 'Opções',
+    icon: const Icon(Icons.more_vert_rounded, size: 20, color: Brand.muted),
+    color: Colors.white,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    onSelected: (value) {
+      if (value == 'editar') {
+        openAddressForm(context, address: address);
+      } else {
+        _confirmRemove(address);
+      }
+    },
+    itemBuilder: (_) => [
+      _menuItem('editar', Icons.edit_outlined, 'Editar', Brand.ink),
+      _menuItem(
+        'remover',
+        Icons.delete_outline_rounded,
+        'Remover',
+        Brand.accent,
+      ),
+    ],
+  );
+
+  PopupMenuItem<String> _menuItem(
+    String value,
+    IconData icon,
+    String label,
+    Color color,
+  ) => PopupMenuItem(
+    value: value,
+    child: Row(
+      children: [
+        Icon(icon, size: 19, color: color),
+        const SizedBox(width: 10),
+        Text(
+          label,
+          style: GoogleFonts.plusJakartaSans(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: color,
+          ),
+        ),
+      ],
+    ),
+  );
 }

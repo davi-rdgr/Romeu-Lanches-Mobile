@@ -15,11 +15,17 @@ class PriceLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = GoogleFonts.plusJakartaSans(
-      fontSize: strong ? 18 : 13,
-      fontWeight: strong ? FontWeight.w900 : FontWeight.w400,
-      color: strong ? const Color(0xFF2A1810) : const Color(0xFF7A6453),
-    );
+    final style = strong
+        ? GoogleFonts.bricolageGrotesque(
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFF371B10),
+          )
+        : GoogleFonts.plusJakartaSans(
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
+            color: const Color(0xFF7A6453),
+          );
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),

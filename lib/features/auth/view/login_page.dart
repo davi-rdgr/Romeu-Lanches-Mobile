@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -116,7 +117,7 @@ class _LoginPageState extends State<LoginPage> {
                 style: GoogleFonts.bricolageGrotesque(
                   fontSize: 28,
                   fontWeight: FontWeight.w900,
-                  color: const Color(0XFF2A1810),
+                  color: const Color(0xFF371B10),
                 ),
               ),
               const SizedBox(height: 6),
@@ -125,7 +126,7 @@ class _LoginPageState extends State<LoginPage> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0XFF8A7363),
+                  color: const Color(0xFF7E6352),
                 ),
               ),
               const SizedBox(height: 28),
@@ -161,11 +162,13 @@ class _LoginPageState extends State<LoginPage> {
               ],
               const SizedBox(height: 24),
               FilledButton(
+                clipBehavior: Clip.antiAlias,
                 onPressed: _isSubmitting ? null : _submit,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
-                  backgroundColor: const Color(0xFFE23725),
-                  disabledBackgroundColor: const Color(0xFFD9CBB8),
+                  backgroundColor: Colors.transparent,
+                  backgroundBuilder: Brand.buttonBackground,
+                  disabledBackgroundColor: const Color(0xFFE6D5C1),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
@@ -196,7 +199,7 @@ class _LoginPageState extends State<LoginPage> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0XFF9A7E6A),
+                  color: const Color(0xFF8C6E5C),
                 ),
               ),
             ],
@@ -211,19 +214,19 @@ class _LoginPageState extends State<LoginPage> {
     style: GoogleFonts.plusJakartaSans(
       fontSize: 13,
       fontWeight: FontWeight.w700,
-      color: const Color(0XFF2A1810),
+      color: const Color(0xFF371B10),
     ),
   );
 
   Widget _errorBanner(String message) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(
-      color: const Color(0xFFFDEDEB),
+      color: const Color(0xFFFFE6D6),
       borderRadius: BorderRadius.circular(12),
     ),
     child: Row(
       children: [
-        const Icon(Icons.error_outline, size: 16, color: Color(0xFFE23725)),
+        const Icon(Icons.error_outline, size: 16, color: Color(0xFFE5361A)),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
@@ -231,7 +234,7 @@ class _LoginPageState extends State<LoginPage> {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFFE23725),
+              color: const Color(0xFFE5361A),
             ),
           ),
         ),

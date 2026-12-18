@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/app_back_button.dart';
 import 'dart:async';
 
@@ -123,7 +124,7 @@ class _PaymentPageState extends State<PaymentPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xFF2A1810),
+        backgroundColor: const Color(0xFF371B10),
         duration: const Duration(seconds: 4),
       ),
     );
@@ -153,7 +154,7 @@ class _PaymentPageState extends State<PaymentPage> {
                     style: GoogleFonts.bricolageGrotesque(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0XFF2A1810),
+                      color: const Color(0xFF371B10),
                     ),
                   ),
                 ],
@@ -213,11 +214,13 @@ class _PaymentPageState extends State<PaymentPage> {
           : SafeArea(
               minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: FilledButton(
+                clipBehavior: Clip.antiAlias,
                 onPressed: _isSubmitting ? null : _confirm,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
-                  backgroundColor: const Color(0xFFE23725),
-                  disabledBackgroundColor: const Color(0xFFD9CBB8),
+                  backgroundColor: Colors.transparent,
+                  backgroundBuilder: Brand.buttonBackground,
+                  disabledBackgroundColor: const Color(0xFFE6D5C1),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
@@ -277,7 +280,7 @@ class _PaymentPageState extends State<PaymentPage> {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 15,
             fontWeight: FontWeight.w800,
-            color: const Color(0XFF2A1810),
+            color: const Color(0xFF371B10),
           ),
         ),
         const SizedBox(height: 4),
@@ -287,7 +290,7 @@ class _PaymentPageState extends State<PaymentPage> {
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: const Color(0XFF9A7E6A),
+            color: const Color(0xFF8C6E5C),
           ),
         ),
         const SizedBox(height: 16),
@@ -298,7 +301,7 @@ class _PaymentPageState extends State<PaymentPage> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
-                color: const Color(0XFF2A1810),
+                color: const Color(0xFF371B10),
               ),
             ),
             const Spacer(),
@@ -307,7 +310,7 @@ class _PaymentPageState extends State<PaymentPage> {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 16,
                 fontWeight: FontWeight.w900,
-                color: const Color(0XFF2A1810),
+                color: const Color(0xFF371B10),
               ),
             ),
           ],

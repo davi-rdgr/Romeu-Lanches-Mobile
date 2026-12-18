@@ -6,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/config/app_environment.dart';
 import 'core/config/store_brand.dart';
 import 'core/di/app_dependencies.dart';
+import 'core/theme/brand.dart';
 import 'features/notifications/components/push_banner.dart';
 import 'features/notifications/data/push_messaging.dart';
 import 'splash_screen.dart';
@@ -65,9 +66,18 @@ class _MyAppState extends State<MyApp> {
       title: StoreBrand.name,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: Color(0XFFFFF7F0),
+        scaffoldBackgroundColor: Brand.cream,
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Color(0XFFFFF7F0)),
+        // Cor-semente da marca: carregamentos, chaves e seleções nativas saem
+        // no vermelho do logo em vez do lilás padrão do Material.
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Brand.red,
+          primary: Brand.accent,
+          surface: Brand.cream,
+        ),
+        progressIndicatorTheme: const ProgressIndicatorThemeData(
+          color: Brand.accent,
+        ),
       ),
       // Selo "LOCAL"/"HML" fora de producao: denuncia um build apontando para
       // o backend errado antes de ele chegar na mao do cliente.

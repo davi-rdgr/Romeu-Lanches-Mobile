@@ -18,7 +18,7 @@ class TopTitle extends StatelessWidget {
           style: GoogleFonts.bricolageGrotesque(
             fontSize: 19,
             fontWeight: FontWeight.w800,
-            color: Color(0XFF2A1810),
+            color: Color(0xFF371B10),
           ),
         ),
         if (trailing != null) ...[const Spacer(), trailing!],

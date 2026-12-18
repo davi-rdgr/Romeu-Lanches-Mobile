@@ -27,6 +27,10 @@ class MenuItem {
   /// O preço que vale agora (promocional quando houver).
   double get effectivePrice => hasPromo ? promoPrice! : price;
 
+  /// Desconto da promoção em % (arredondado), ou `null` sem promoção.
+  int? get discountPercent =>
+      hasPromo ? (100 * (price - promoPrice!) / price).round() : null;
+
   const MenuItem({
     required this.id,
     required this.categoryId,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/components/card_header.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
 import 'package:romeu_lanches_mobile/components/app_text_field.dart';
@@ -31,7 +32,7 @@ class CashPanel extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 15,
               fontWeight: FontWeight.w800,
-              color: Color(0XFF2A1810),
+              color: Color(0xFF371B10),
             ),
           ),
           const SizedBox(height: 4),
@@ -40,27 +41,29 @@ class CashPanel extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: Color(0XFF9A7E6A),
+              color: Color(0xFF8C6E5C),
             ),
           ),
           const SizedBox(height: 16),
           Row(
             children: [
+              const TintIcon(Icons.payments_outlined, size: 32),
+              const SizedBox(width: 10),
               Text(
-                'Total',
+                'Total a pagar',
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: Color(0XFF2A1810),
+                  color: Color(0xFF371B10),
                 ),
               ),
               const Spacer(),
               Text(
                 formatMoney(total),
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0XFF2A1810),
+                style: GoogleFonts.bricolageGrotesque(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF371B10),
                 ),
               ),
             ],
@@ -71,14 +74,11 @@ class CashPanel extends StatelessWidget {
             style: GoogleFonts.plusJakartaSans(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: Color(0XFF2A1810),
+              color: Color(0xFF371B10),
             ),
           ),
           const SizedBox(height: 6),
-          AppTextField(
-            controller: controller,
-            hintText: 'Ex: 100,00',
-          ),
+          AppTextField(controller: controller, hintText: 'Ex: 100,00'),
           const SizedBox(height: 8),
           GestureDetector(
             onTap: onNoChangeNeeded,
@@ -87,7 +87,7 @@ class CashPanel extends StatelessWidget {
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0XFFE23725),
+                color: Color(0xFFE5361A),
               ),
             ),
           ),

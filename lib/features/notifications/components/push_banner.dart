@@ -98,7 +98,7 @@ class _PushBannerState extends State<_PushBanner>
             key: const Key('push-banner'),
             elevation: 8,
             borderRadius: BorderRadius.circular(16),
-            color: const Color(0xFF2A1810),
+            color: const Color(0xFF371B10),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
               child: Row(
@@ -107,7 +107,7 @@ class _PushBannerState extends State<_PushBanner>
                     width: 36,
                     height: 36,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFE23725),
+                      color: Color(0xFFE5361A),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(

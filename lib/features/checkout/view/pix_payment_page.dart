@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
 import 'package:romeu_lanches_mobile/core/config/app_config.dart';
 import 'package:romeu_lanches_mobile/core/di/app_dependencies.dart';
@@ -159,13 +160,23 @@ class _PixPaymentPageState extends State<PixPaymentPage> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  IconButton.filledTonal(
-                    onPressed: _goHome,
-                    style: IconButton.styleFrom(
-                      backgroundColor: const Color(0XFFF2E9E0),
+                  Material(
+                    color: const Color(0xFFF6E8D6),
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: _goHome,
+                      child: const SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Icon(
+                          Icons.close_rounded,
+                          size: 19,
+                          color: Color(0xFF371B10),
+                          semanticLabel: 'Fechar',
+                        ),
+                      ),
                     ),
-                    icon: const Icon(Icons.close, size: 20),
-                    color: const Color(0XFF2A1810),
                   ),
                   const SizedBox(width: 10),
                   Text(
@@ -173,7 +184,7 @@ class _PixPaymentPageState extends State<PixPaymentPage> {
                     style: GoogleFonts.bricolageGrotesque(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0XFF2A1810),
+                      color: const Color(0xFF371B10),
                     ),
                   ),
                 ],
@@ -191,16 +202,18 @@ class _PixPaymentPageState extends State<PixPaymentPage> {
           children: [
             if (!_wasCancelled && _payment != null)
               FilledButton(
+                clipBehavior: Clip.antiAlias,
                 onPressed: _check,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(52),
-                  backgroundColor: const Color(0xFFE23725),
+                  backgroundColor: Colors.transparent,
+                  backgroundBuilder: Brand.buttonBackground,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
                 ),
                 child: Text(
-                  'Ja paguei, verificar',
+                  'Já paguei, verificar',
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -211,11 +224,11 @@ class _PixPaymentPageState extends State<PixPaymentPage> {
             TextButton(
               onPressed: _goHome,
               child: Text(
-                'Voltar ao inicio',
+                'Voltar ao início',
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0XFF9A7E6A),
+                  color: const Color(0xFF8C6E5C),
                 ),
               ),
             ),

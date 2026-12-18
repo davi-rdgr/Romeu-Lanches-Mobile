@@ -19,7 +19,7 @@ class AppBackButton extends StatelessWidget {
       child: Material(
         color: overImage
             ? Colors.white.withValues(alpha: 0.92)
-            : const Color(0XFFF2E9E0),
+            : const Color(0xFFF6E8D6),
         shape: const CircleBorder(),
         elevation: overImage ? 2 : 0,
         shadowColor: const Color(0x332A1810),
@@ -32,7 +32,7 @@ class AppBackButton extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 17,
-              color: Color(0XFF2A1810),
+              color: Color(0xFF371B10),
               semanticLabel: 'Voltar',
             ),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:romeu_lanches_mobile/components/feedback_view.dart';
+import 'package:romeu_lanches_mobile/components/card_header.dart';
 import 'package:romeu_lanches_mobile/components/money.dart';
 import 'package:romeu_lanches_mobile/components/page_content.dart';
 import 'package:romeu_lanches_mobile/components/surface.dart';
@@ -50,8 +51,10 @@ class _OrdersPageState extends State<OrdersPage> {
               const SizedBox(height: 8),
               TopTitle(
                 title: 'Meus pedidos',
-                leading: AppBackButton(onPressed: () =>
-                      deps.scaffoldFullDependencies.scaffold.goTo(0)),
+                leading: AppBackButton(
+                  onPressed: () =>
+                      deps.scaffoldFullDependencies.scaffold.goTo(0),
+                ),
               ),
               if (!isLoggedIn)
                 Expanded(
@@ -92,13 +95,12 @@ class _OrdersPageState extends State<OrdersPage> {
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: orders.load,
-                    color: const Color(0xFFE23725),
+                    color: const Color(0xFFE5361A),
                     child: ListView.separated(
                       padding: const EdgeInsets.only(top: 18, bottom: 24),
                       itemCount: list.length,
                       separatorBuilder: (_, _) => const SizedBox(height: 14),
-                      itemBuilder: (context, index) =>
-                          _orderCard(list[index]),
+                      itemBuilder: (context, index) => _orderCard(list[index]),
                     ),
                   ),
                 ),
@@ -113,13 +115,13 @@ class _OrdersPageState extends State<OrdersPage> {
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => OrderTrackingPage(orderId: order.id),
-        ),
+        MaterialPageRoute(builder: (_) => OrderTrackingPage(orderId: order.id)),
       ),
       child: Surface(
         child: Row(
           children: [
+            const TintIcon(Icons.receipt_long_outlined, size: 42),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,8 +130,8 @@ class _OrdersPageState extends State<OrdersPage> {
                     'Pedido #${order.number}',
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0XFF2A1810),
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF371B10),
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -138,26 +140,33 @@ class _OrdersPageState extends State<OrdersPage> {
                     ' - ${order.itemsCount} '
                     '${order.itemsCount == 1 ? 'item' : 'itens'}',
                     style: GoogleFonts.plusJakartaSans(
-                      fontSize: 14,
+                      fontSize: 12.5,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0XFF9A7E6A),
+                      color: const Color(0xFF8C6E5C),
                     ),
                   ),
                   const SizedBox(height: 5),
-                  Text(
-                    formatMoney(order.total),
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w900,
-                      color: const Color(0XFF2A1810),
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          formatMoney(order.total),
+                          style: GoogleFonts.bricolageGrotesque(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: const Color(0xFF371B10),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      OrderStatusChip(
+                        status: order.status,
+                        deliveryMethod: order.deliveryMethod,
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ),
-            OrderStatusChip(
-              status: order.status,
-              deliveryMethod: order.deliveryMethod,
             ),
           ],
         ),

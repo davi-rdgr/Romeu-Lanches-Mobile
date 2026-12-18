@@ -18,7 +18,14 @@ class Surface extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF0DDCE)),
+        border: Border.all(color: const Color(0xFFF3E4D6)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0D5A2A10),
+            blurRadius: 14,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: child,
     );

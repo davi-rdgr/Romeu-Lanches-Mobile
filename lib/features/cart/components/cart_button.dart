@@ -23,7 +23,7 @@ class CartButton extends SignalWidget {
             ).push(MaterialPageRoute(builder: (_) => const CartPage()));
           },
           style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF1E8)),
-          icon: Icon(Icons.shopping_cart_outlined, color: Color(0XFFE23725)),
+          icon: Icon(Icons.shopping_cart_outlined, color: Color(0xFFE5361A)),
         ),
         if (count > 0)
           Positioned(
@@ -32,7 +32,7 @@ class CartButton extends SignalWidget {
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: const BoxDecoration(
-                color: Color(0XFFE23725),
+                color: Color(0xFFE5361A),
                 shape: BoxShape.circle,
               ),
               child: Text(

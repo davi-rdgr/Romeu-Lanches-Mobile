@@ -9,7 +9,7 @@ class QuantityButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0XFFF2E9E0),
+      color: const Color(0xFFF6E8D6),
       shape: const CircleBorder(),
       child: InkWell(
         onTap: onTap,
@@ -17,7 +17,7 @@ class QuantityButton extends StatelessWidget {
         child: SizedBox(
           width: 24,
           height: 24,
-          child: Icon(icon, size: 14, color: const Color(0XFFE23725)),
+          child: Icon(icon, size: 14, color: const Color(0xFFE5361A)),
         ),
       ),
     );

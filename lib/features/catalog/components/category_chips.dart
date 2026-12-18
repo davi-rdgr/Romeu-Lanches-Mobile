@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 import 'package:romeu_lanches_mobile/features/catalog/data/catalog_controller.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
@@ -29,28 +30,44 @@ class CategoryChips extends SignalWidget {
           final category = categories[index];
           final isSelected = category.id == selected;
 
-          return ChoiceChip(
-            label: Text(category.name),
-            selected: isSelected,
-            onSelected: (_) {
+          final active = showSelectedBackground && isSelected;
+          // Selecionada: o gradiente da marca; as outras, brancas com borda.
+          return GestureDetector(
+            onTap: () {
               catalog.selectCategory(category.id);
               onSelected?.call(category.id);
             },
-            backgroundColor: Color(0XFFF2E9E0),
-            selectedColor: showSelectedBackground
-                ? Color(0XFFE23725)
-                : Color(0XFFF2E9E0),
-            labelStyle: TextStyle(
-              color: showSelectedBackground && isSelected
-                  ? Color(0xFFFFFFFF)
-                  : Color(0xFF5A4636),
-              fontWeight: FontWeight.w700,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: active ? Brand.gradient : null,
+                color: active ? null : Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: active ? Colors.transparent : const Color(0xFFF0DFCB),
+                ),
+                boxShadow: active
+                    ? const [
+                        BoxShadow(
+                          color: Color(0x40E5361A),
+                          blurRadius: 10,
+                          offset: Offset(0, 4),
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Text(
+                category.name,
+                style: TextStyle(
+                  color: active ? Colors.white : Brand.ink,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13.5,
+                ),
+              ),
             ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(11),
-            ),
-            side: BorderSide.none,
-            showCheckmark: false,
           );
         },
       ),

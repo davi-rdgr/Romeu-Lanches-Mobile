@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_mobile/core/theme/brand.dart';
 
 class AppNavItem {
   final IconData icon;
@@ -12,9 +13,9 @@ class AppNavItem {
 /// arredondados e sombra, separada do conteúdo. O item atual ganha uma pílula
 /// vermelha clara atrás do ícone, com troca animada.
 class AppBottomNav extends StatelessWidget {
-  static const red = Color(0xFFE23725);
-  static const ink = Color(0XFF2A1810);
-  static const muted = Color(0xFF9A7E6A);
+  static const red = Color(0xFFE5361A);
+  static const ink = Color(0xFF371B10);
+  static const muted = Color(0xFF8C6E5C);
 
   final List<AppNavItem> items;
   final int selectedIndex;
@@ -34,7 +35,7 @@ class AppBottomNav extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: Color(0xFFF0E6DC))),
+        border: Border(top: BorderSide(color: Color(0xFFF3E4D2))),
         boxShadow: [
           BoxShadow(
             color: Color(0x1A2A1810),
@@ -92,15 +93,22 @@ class _NavButton extends StatelessWidget {
                 width: selected ? 58 : 40,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: selected
-                      ? const Color(0xFFFDE3DE)
-                      : Colors.transparent,
+                  gradient: selected ? Brand.gradient : null,
                   borderRadius: BorderRadius.circular(16),
+                  boxShadow: selected
+                      ? const [
+                          BoxShadow(
+                            color: Color(0x47E5361A),
+                            blurRadius: 12,
+                            offset: Offset(0, 4),
+                          ),
+                        ]
+                      : null,
                 ),
                 child: Icon(
                   selected ? item.selectedIcon : item.icon,
                   size: 23,
-                  color: selected ? AppBottomNav.red : AppBottomNav.muted,
+                  color: selected ? Colors.white : AppBottomNav.muted,
                 ),
               ),
               const SizedBox(height: 4),
