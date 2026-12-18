@@ -17,7 +17,7 @@ class CatalogController {
   /// backend antigo, que não tem a rota).
   final promotions = signal<List<Promotion>>([]);
   /// Ranking real de vendas (ids). Vazio sem vendas recentes ou com o backend
-  /// antigo: aí a vitrine mostra os primeiros do cardápio como "Destaques".
+  /// antigo: aí a vitrine mostra os primeiros do cardápio como "Sugestões da casa".
   final bestSellerIds = signal<List<String>>([]);
   final selectedCategoryId = signal<String?>(null);
   final searchText = signal('');
@@ -71,7 +71,7 @@ class CatalogController {
   });
 
   /// `true` quando a vitrine é o ranking real ("Mais pedidos"); `false` quando
-  /// cai nos primeiros do cardápio ("Destaques").
+  /// cai nos primeiros do cardápio ("Sugestões da casa").
   late final highlightIsRanking = computed(() => _bestSellers.value.isNotEmpty);
 
   /// Vitrine da tela inicial: o ranking real ou, sem ele, os primeiros itens

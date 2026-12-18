@@ -70,6 +70,17 @@ class HomePage extends SignalWidget {
                           deps.scaffoldFullDependencies.scaffold.goTo(1),
                     ),
                     const SizedBox(height: 18),
+                    if (allItems.isNotEmpty) ...[
+                      // Mesmo critério do card: promoção cujo produto está no cardápio.
+                      SectionTitle(
+                        catalog.promotions.value.any(
+                              (p) => catalog.itemOf(p) != null,
+                            )
+                            ? 'Promoções'
+                            : 'Destaque',
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                     const PromoBanner(),
                     const SizedBox(height: 18),
                   ],
@@ -107,7 +118,7 @@ class HomePage extends SignalWidget {
                     SectionTitle(
                       catalog.highlightIsRanking.value
                           ? 'Mais pedidos'
-                          : 'Destaques',
+                          : 'Sugestões da casa',
                     ),
                     const SizedBox(height: 10),
                   ],
